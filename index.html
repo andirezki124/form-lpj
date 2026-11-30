@@ -1,0 +1,621 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Form LPJ IMF 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: pita navy di atas, dua kolom — form (kiri) dan pratinjau halaman Google Doc (kanan, menempel saat digulir). */
+:root{
+  --navy:#172C50; --navy-2:#1F3A68; --orange:#D9772C; --amber:#E9A93A; --teal:#2BB3B1;
+  --bg:#F4F6F9; --surface:#FFFFFF; --surface-2:#EEF2F7; --line:#D5DDE8; --fg:#16233A; --muted:#5E6B7E;
+  --ok:#1E8E6E; --ok-bg:#E3F4EE; --warn:#B26A12; --warn-bg:#FCEFD9; --info:#2A5DA8; --info-bg:#E4EDFA;
+  --paper:#FFFFFF; --ink:#000000; --paper-line:#000000; --desk:#C9D1DD;
+  --on-accent:#FFFFFF;
+  --f-ui:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --f-doc:"Times New Roman",Tinos,"Liberation Serif",serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1625; --surface:#162238; --surface-2:#1C2A44; --line:#2B3B5A; --fg:#E6EBF3; --muted:#9DAAC0;
+  --ok:#4CC9A4; --ok-bg:#12352D; --warn:#F0B35A; --warn-bg:#3A2A12; --info:#8DB5F2; --info-bg:#172C4E;
+  --desk:#0A111E; --navy:#10203C; --navy-2:#1A3159; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1625; --surface:#162238; --surface-2:#1C2A44; --line:#2B3B5A; --fg:#E6EBF3; --muted:#9DAAC0;
+  --ok:#4CC9A4; --ok-bg:#12352D; --warn:#F0B35A; --warn-bg:#3A2A12; --info:#8DB5F2; --info-bg:#172C4E;
+  --desk:#0A111E; --navy:#10203C; --navy-2:#1A3159; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:14px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* pita atas */
+.band{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.band .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:14px;max-width:1440px;margin:0 auto}
+.band h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.01em}
+.band .tag{font-size:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:3px 10px;border-radius:999px}
+.band .sp{flex:1}
+.band .who{font-size:12px;opacity:.85}
+
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1440px;margin:0 auto;padding-block:20px 48px}
+@media (min-width:1120px){main{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h2{font-size:15px;margin:0 0 2px;font-weight:700}
+.hint{color:var(--muted);font-size:12.5px;margin:0}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px}
+
+/* pilih proker */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface-2);gap:2px}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--navy-2);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.row > *{min-width:0}
+select,input[type=text],input[type=number],textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 10px}
+textarea{resize:vertical;min-height:88px;line-height:1.55}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}
+.pitem{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 12px;cursor:pointer}
+.pitem[aria-pressed="true"]{border-color:var(--orange);box-shadow:inset 0 -3px 0 var(--orange)}
+.pitem b{font-size:13px;line-height:1.3}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);width:max-content}
+.pill.draf{background:var(--warn-bg);color:var(--warn)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.info{background:var(--info-bg);color:var(--info)}
+
+/* tab */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px 0 16px}
+.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--orange)}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* unggah */
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface-2)}
+.drop:hover,.drop.over{border-color:var(--orange);color:var(--fg)}
+.drop strong{color:var(--orange)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.thumb{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+.thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--surface-2)}
+.thumb .tb{padding:6px;display:flex;gap:6px}
+.thumb input{padding:5px 7px;font-size:12px}
+.x{border:1px solid var(--line);background:var(--surface);border-radius:6px;cursor:pointer;padding:0 8px;color:var(--muted);flex:none}
+.x:hover{color:#C0392B;border-color:#C0392B}
+
+/* keuangan */
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600}
+.src{display:grid;grid-template-columns:minmax(0,1fr) 150px 34px;gap:8px;align-items:center}
+.nota{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.nota-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.nota-h .no{font-weight:700;font-size:13px}
+.nota-h input[type=text]{max-width:240px}
+.nota-h .sp{flex:1}
+.fbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12.5px;font-weight:600}
+.fbtn.has{border-color:var(--ok);color:var(--ok)}
+.nota-img{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.nota-img img{height:56px;border-radius:6px;border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table.it{width:100%;border-collapse:collapse;min-width:620px;font-variant-numeric:tabular-nums}
+table.it th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:8px 8px;font-weight:600;border-bottom:1px solid var(--line)}
+table.it td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.it td.n{text-align:right;white-space:nowrap}
+table.it input{padding:6px 8px}
+table.it .q{width:64px}
+table.it .s{width:80px}
+table.it .h{width:110px}
+.strike{text-decoration:line-through;color:var(--muted);font-size:12px;display:block}
+.chip{display:inline-flex;gap:4px;align-items:center;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;border:0;cursor:default}
+.chip.none{background:var(--surface-2);color:var(--muted)}
+.chip.pair{background:var(--info-bg);color:var(--info)}
+.chip.rnd{background:var(--warn-bg);color:var(--warn);cursor:pointer}
+.chip.off{background:var(--surface-2);color:var(--muted);text-decoration:line-through;cursor:pointer}
+.addline{border:0;background:none;color:var(--orange);font-weight:600;cursor:pointer;padding:8px 12px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.05)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sum div{background:var(--surface-2);border-radius:8px;padding:10px 12px}
+.sum span{display:block;font-size:12px;color:var(--muted)}
+.sum b{font-size:17px;font-variant-numeric:tabular-nums}
+.sum .good{background:var(--ok-bg)} .sum .good b{color:var(--ok)}
+.sum .bad{background:var(--warn-bg)} .sum .bad b{color:var(--warn)}
+.note{font-size:12.5px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:9px 12px;margin:0}
+.ex{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--warn);background:var(--warn-bg);padding:2px 8px;border-radius:4px}
+
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.foot p{margin:0;font-size:12.5px;color:var(--muted);max-width:52ch}
+
+/* pratinjau dokumen */
+.pv{position:static}
+@media (min-width:1120px){.pv{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);display:flex;flex-direction:column}}
+.pv .card{display:flex;flex-direction:column;min-height:0;flex:1 1 auto;padding:0;overflow:hidden}
+.pv-h{padding:14px 16px 0}
+.pv-h .tabs{margin:10px 0 0}
+.desk{background:var(--desk);padding:18px;overflow:auto;min-height:0;flex:1}
+.paper{background:var(--paper);color:var(--ink);font-family:var(--f-doc);font-size:12pt;line-height:1.5;padding:34px 34px 34px 46px;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,.25);max-width:640px}
+.paper.land{max-width:none;min-width:760px}
+.paper .h2,.paper .h3{font-weight:700;margin:0}
+.paper .h3{margin-top:4px}
+.paper .ppl{margin:0 0 10px 1.25cm;display:grid;grid-template-columns:4cm 14px auto}
+.paper table{border-collapse:collapse;width:100%;font-size:12pt}
+.paper td,.paper th{border:1px solid var(--paper-line);padding:1px 5px;vertical-align:middle;text-align:left}
+.paper td.lab{font-weight:700;width:26%}
+.paper td.val{text-align:justify}
+.paper tr.hd td{background:#000;color:#fff;font-weight:700;text-align:center}
+.paper .empty{color:#9a9a9a;font-style:italic}
+.paper .dok{display:grid;grid-template-columns:1fr;gap:8px;padding:4px 0}
+.paper .dok figure{margin:0;text-align:center}
+.paper .dok figcaption{text-transform:uppercase;font-size:11pt}
+.paper .dok img{max-width:100%;max-height:220px}
+.paper .cap{text-align:center;margin:0 0 6px}
+.paper .grp{text-align:center;font-weight:700;margin:0 0 8px}
+.paper table.keu{font-size:11pt;line-height:1.25}
+.paper table.keu th{text-align:center;font-weight:700}
+.paper table.keu td{vertical-align:top}
+.paper table.keu .c{text-align:center}
+.paper table.keu .r{text-align:right;white-space:nowrap}
+.paper table.keu img{max-width:100%;max-height:150px;display:block;margin-top:4px}
+.paper .rn{font-style:italic;color:#7a4b00}
+.paper .changed{background:rgba(233,169,58,.22);transition:background 1.2s}
+.pv-foot{padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--navy-2);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:20;max-width:calc(100% - 32px)}
+.log{margin:0;padding-left:18px;font-size:12.5px;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band"><div class="wrap">
+  <h1>Form LPJ IMF 2026</h1>
+  <span class="tag">Prototipe · belum terhubung ke Google Doc</span>
+  <span class="sp"></span>
+  <span class="who">Format: REVATUR II DPM FMIPA · Bab 3 dan Lampiran</span>
+</div></header>
+
+<main class="wrap">
+  <div class="col">
+    <section class="card" aria-labelledby="t-pilih">
+      <h2 id="t-pilih">1. Pilih proker</h2>
+      <p class="hint">Setiap pengurus mengisi proker miliknya sendiri. Di versi asli, pengisi masuk dengan akun Google.</p>
+      <div class="row" style="margin-top:12px">
+        <div><span class="lbl">Lembaga</span><div class="seg" id="seg-lem" role="group" aria-label="Lembaga"></div></div>
+        <div style="flex:1;min-width:220px"><label class="lbl" for="sel-jab">Jabatan</label><select id="sel-jab"></select></div>
+      </div>
+      <div class="plist" id="plist"></div>
+    </section>
+
+    <section class="card" aria-labelledby="t-isi">
+      <h2 id="t-isi">2. Isi laporan</h2>
+      <p class="hint" id="isi-sub"></p>
+      <div class="tabs" role="tablist" style="margin-top:12px">
+        <button role="tab" id="tab-ev" aria-selected="true">Evaluasi</button>
+        <button role="tab" id="tab-keu" aria-selected="false">Keuangan</button>
+      </div>
+      <div id="pane-ev" class="stack"></div>
+      <div id="pane-keu" class="stack" hidden></div>
+    </section>
+
+    <div class="foot">
+      <p id="foot-msg">Tekan Selesai untuk menulis evaluasi dan keuangan proker ini ke LPJ. Di prototipe, hasilnya tampil di pratinjau sebelah.</p>
+      <button class="btn primary" id="btn-done">Selesai</button>
+    </div>
+  </div>
+
+  <aside class="pv" aria-label="Pratinjau Google Doc">
+    <div class="card">
+      <div class="pv-h">
+        <h2>Pratinjau di Google Doc</h2>
+        <p class="hint">Bagian dokumen yang akan diperbarui, dengan format REVATUR.</p>
+        <div class="tabs" role="tablist">
+          <button role="tab" id="pt-bab3" aria-selected="true">Bab 3 · tabel proker</button>
+          <button role="tab" id="pt-lamp" aria-selected="false">Lampiran 3 · keuangan</button>
+        </div>
+      </div>
+      <div class="desk" id="desk"></div>
+      <div class="pv-foot" id="pv-foot"><span class="pill">Belum ditulis</span><span>Pratinjau ikut berubah saat Anda mengetik.</span></div>
+    </div>
+  </aside>
+</main>
+<div class="toast" id="toast" hidden role="status"></div>
+<input type="file" id="file-dok" accept="image/*" multiple class="vh" tabindex="-1">
+<input type="file" id="file-nota" accept="image/*" class="vh" tabindex="-1">
+
+<script type="application/json" id="data">[{"lembaga":"Ikatan Mahasiswa Fisika (IMF)","subbab":"3.1.1","jabatan":"Ketua Umum","pj":[{"jabatan":"Ketua","nama":"Andi Rezki Afriza"}],"judul":"RAPAT KERJA IKATAN MAHASISWA FISIKA","isi":[["Deskripsi Kegiatan",["Kegiatan rapat kerja yang dilaksanakan untuk menyampaikan rancangan program kerja Ikatan Mahasiswa Fisika IMF periode 2026 kepada pengurus melalui forum rapat kerja, serta menyediakan dokumen rancangan program kerja yang dapat diakses oleh seluruh pengurus sebagai gambaran pelaksanaan program kerja dalam satu periode kepengurusan."]],["Tujuan",["Menyampaikan rancangan program kerja IMF periode 2026 kepada seluruh pengurus melalui pelaksanaan rapat kerja dan penyediaan dokumen rancangan program kerja."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa penyampaian rancangan program kerja IMF periode 2026."]],["TSO",["Pengurus IMF FMIPA UNMUL periode 2026"]],["Waktu Pelaksanaan",["Minggu ke-4 Maret 2026"]],["Tempat Pelaksanaan",["Ruang Avogadro, Gedung D Lantai 1, FMIPA Universitas Mulawarman (UNMUL)"]],["Parameter Keberhasilan",["Tersampaikannya rancangan program kerja IMF periode 2026 kepada pengurus yang hadir, serta tersedianya dokumen rancangan program kerja yang dapat diakses oleh seluruh pengurus IMF."]],["Penggunaan Dana",["Rp500.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Ketua Umum IMF 2026"]]],"id":0,"lem":"IMF"},{"lembaga":"Ikatan Mahasiswa Fisika (IMF)","subbab":"3.1.1","jabatan":"Ketua Umum","pj":[{"jabatan":"Ketua","nama":"Andi Rezki Afriza"}],"judul":"MAPHYESTA 2026: MAHAKAM PHYSICS FESTIVAL","isi":[["Deskripsi Kegiatan",["MAPHYESTA (Mahakam Physics Festival) merupakan rangkaian kegiatan dalam rangka memperingati Dies Natalis Jurusan Fisika FMIPA UNMUL yang mencakup kegiatan akademik dan non-akademik, sebagai wadah apresiasi, kolaborasi, dan pengembangan potensi mahasiswa serta pelajar."]],["Tujuan",["1. Mempererat hubungan antara mahasiswa dan civitas akademika Jurusan Fisika FMIPA UNMUL.","2. Mengembangkan potensi mahasiswa dan pelajar melalui kegiatan akademik dan non-akademik.","3. Meningkatkan eksistensi Jurusan Fisika melalui kegiatan Dies Natalis."]],["Bentuk atau Sifat Kegiatan",["Internal dan eksternal, berupa rangkaian kegiatan akademik dan non-akademik."]],["TSO",["Mahasiswa aktif, civitas akademika Jurusan Fisika FMIPA UNMUL, serta pelajar SMA/MA/SMK sederajat sesuai bentuk kegiatan yang dilaksanakan"]],["Waktu Pelaksanaan",["Minggu ke-2 September 2026"]],["Tempat Pelaksanaan",["FMIPA UNMUL dan/atau lokasi pendukung lainnya"]],["Parameter Keberhasilan",["1. Terlaksananya rangkaian kegiatan akademik dan non-akademik MAPHYESTA sesuai susunan acara yang ditetapkan.","2. Terdapat keterlibatan mahasiswa sebagai panitia dan/atau peserta, peserta eksternal sebagai peserta kegiatan, serta civitas akademika sebagai undangan, pembina, juri, pemateri, atau pihak pendukung kegiatan."]],["Penggunaan Dana",["Rp2.000.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Ketua Umum IMF 2026"]]],"id":1,"lem":"IMF"},{"lembaga":"Ikatan Mahasiswa Fisika (IMF)","subbab":"3.1.1","jabatan":"Ketua Umum","pj":[{"jabatan":"Ketua","nama":"Andi Rezki Afriza"}],"judul":"PARALAKS","isi":[["Deskripsi Kegiatan",["PARALAKS (Pengkaderan dan Latihan Kepemimpinan Mahasiswa Fisika) merupakan program kerja yang bertujuan untuk mempersiapkan calon pengurus IMF melalui proses pengkaderan dan pelatihan. Kegiatan ini dirancang sebagai upaya meningkatkan pemahaman mahasiswa tentang organisasi, membangun kesadaran tanggung jawab, serta menanamkan nilai kerja sama dan kepemimpinan dalam menjalankan peran sebagai calon pengurus."]],["Tujuan",["1. Mempersiapkan calon pengurus IMF yang memiliki pemahaman dasar tentang organisasi, tanggung jawab, dan peran kepengurusan.","2. Mendorong terbentuknya calon pengurus yang berkarakter, disiplin, dan mampu bekerja sama dalam menjalankan roda organisasi.","3. Menanamkan sikap kepemimpinan dan kesiapan dalam menjalankan peran sebagai pengurus IMF periode berikutnya."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa pengkaderan dan pelatihan kepemimpinan."]],["TSO",["Mahasiswa/i Jurusan Fisika Angkatan 2025"]],["Waktu Pelaksanaan",["Minggu ke-4 Oktober 2026"]],["Tempat Pelaksanaan",["Tentatif"]],["Parameter Keberhasilan",["Terlaksananya kegiatan PARALAKS sesuai rangkaian yang telah direncanakan, diikuti oleh peserta sasaran, serta tersampaikannya materi mengenai organisasi, tanggung jawab, kerja sama, dan kepemimpinan."]],["Penggunaan Dana",["Rp1.000.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Ketua Umum dan Badan Pengurus Harian IMF 2026"]]],"id":2,"lem":"IMF"},{"lembaga":"Ikatan Mahasiswa Fisika (IMF)","subbab":"3.1.1","jabatan":"Ketua Umum","pj":[{"jabatan":"Ketua","nama":"Andi Rezki Afriza"}],"judul":"MUSYAWARAH BESAR IKATAN MAHASISWA FISIKA","isi":[["Deskripsi Kegiatan",["Musyawarah Besar Ikatan Mahasiswa Fisika merupakan forum internal yang dilaksanakan sebagai wadah untuk meninjau AD/ART, GBHO, dan GBHK IMF, HIMAFI, dan HMGF, melakukan revisi apabila diperlukan sesuai kebutuhan organisasi, serta melaksanakan pemilihan Ketua Umum IMF, Ketua HIMAFI, dan Ketua HMGF untuk periode kepengurusan selanjutnya sesuai mekanisme yang berlaku."]],["Tujuan",["1. Meninjau AD/ART, GBHO, dan GBHK IMF, HIMAFI, dan HMGF, serta melakukan revisi apabila diperlukan berdasarkan kebutuhan dan kesepakatan forum musyawarah.","2. Memilih Ketua Umum IMF, Ketua HIMAFI, dan Ketua HMGF untuk periode kepengurusan selanjutnya."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa forum musyawarah organisasi, peninjauan tata aturan, dan pemilihan kepengurusan."]],["TSO",["Pengurus IMF FMIPA UNMUL periode 2026"]],["Waktu Pelaksanaan",["Minggu ke-4 November 2026"]],["Tempat Pelaksanaan",["FMIPA UNMUL dan/atau lokasi pendukung lainnya"]],["Parameter Keberhasilan",["Terlaksananya Musyawarah Besar sebagai forum peninjauan AD/ART, GBHO, dan GBHK, terlaksananya pemilihan Ketua Umum IMF, Ketua HIMAFI, dan Ketua HMGF periode berikutnya."]],["Penggunaan Dana",["Rp500.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Ketua Umum dan Badan Pengurus Harian IMF 2026"]]],"id":3,"lem":"IMF"},{"lembaga":"Ikatan Mahasiswa Fisika (IMF)","subbab":"3.1.2","jabatan":"Sekretaris Umum","pj":[{"jabatan":"Sekretaris","nama":"Ade Adriansyah"}],"judul":"PENYIAPAN ADMINISTRASI","isi":[["Deskripsi Kegiatan",["Penyiapan Administrasi merupakan kegiatan pengelolaan administrasi Ikatan Mahasiswa Fisika selama periode kepengurusan 2026. Administrasi meliputi pengelolaan surat masuk, surat keluar, arsip dokumen kegiatan, serta dokumen resmi organisasi lainnya yang disimpan dalam bentuk digital maupun fisik."]],["Tujuan",["Menyelenggarakan pengarsipan surat masuk, surat keluar, dan dokumen lainnya secara tertib selama periode kepengurusan Ikatan Mahasiswa Fisika 2026."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa pengelolaan administrasi organisasi."]],["TSO",["Pengurus IMF, HIMAFI, HMGF, dan pihak terkait yang membutuhkan layanan administrasi organisasi"]],["Waktu Pelaksanaan",["Selama satu periode kepengurusan 2026"]],["Tempat Pelaksanaan",["Sekretariat Ikatan Mahasiswa Fisika dan media penyimpanan digital"]],["Parameter Keberhasilan",["Terdokumentasi dan terarsipnya surat masuk, surat keluar, dan dokumen resmi organisasi secara rapi dan sistematis, baik dalam bentuk fisik maupun digital, serta tersedianya rekap administrasi yang dapat diakses kembali apabila diperlukan."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Sekretaris Umum 2026"]]],"id":4,"lem":"IMF"},{"lembaga":"Ikatan Mahasiswa Fisika (IMF)","subbab":"3.1.2","jabatan":"Sekretaris Umum","pj":[{"jabatan":"Sekretaris","nama":"Ade Adriansyah"}],"judul":"INVENTARIS","isi":[["Deskripsi Kegiatan",["Inventaris merupakan kegiatan pengelolaan inventaris berupa pendataan, pencatatan, dan pengawasan barang-barang sekretariat IMF. Kegiatan ini mencakup pendataan barang masuk dan keluar guna mempermudah penggunaan serta meminimalkan risiko kehilangan atau ketidakteraturan penggunaan barang inventaris organisasi."]],["Tujuan",["Menyusun data inventaris serta kondisi barang sekretariat IMF secara rapi dan terstruktur."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa pendataan, pencatatan, dan pengawasan inventaris organisasi."]],["TSO",["Pengurus IMF FMIPA UNMUL periode 2026 sebagai pengguna dan pihak yang bertanggung jawab dalam pemanfaatan barang inventaris organisasi"]],["Waktu Pelaksanaan",["Tiga kali dalam satu periode kepengurusan 2026"]],["Tempat Pelaksanaan",["Sekretariat IMF"]],["Parameter Keberhasilan",["Tersedianya data inventaris yang memuat daftar barang, jumlah, kondisi, dan keterangan barang masuk/keluar, serta terlaksananya pembaruan data pada setiap periode pendataan."]],["Penggunaan Dana",["Menyesuaikan kebutuhan inventarisasi"]],["Sumber Dana",["Kas IMF"]],["Penanggung Jawab",["Sekretaris Umum 2026"]]],"id":5,"lem":"IMF"},{"lembaga":"Ikatan Mahasiswa Fisika (IMF)","subbab":"3.1.2","jabatan":"Sekretaris Umum","pj":[{"jabatan":"Sekretaris","nama":"Ade Adriansyah"}],"judul":"DATABASE","isi":[["Deskripsi Kegiatan",["Database merupakan kegiatan pengumpulan data yang berisi informasi terkait mahasiswa/i aktif Jurusan Fisika FMIPA UNMUL. Kegiatan ini dilaksanakan sebagai bentuk pengarsipan data kemahasiswaan untuk memudahkan keperluan akademik."]],["Tujuan",["Mengumpulkan dan menyimpan data terbaru mahasiswa/i aktif Jurusan Fisika FMIPA UNMUL."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa pengisian formulir biodata secara daring."]],["TSO",["Mahasiswa/i aktif Jurusan Fisika FMIPA UNMUL"]],["Waktu Pelaksanaan",["Dua kali dalam satu periode kepengurusan 2026"]],["Tempat Pelaksanaan",["Daring"]],["Parameter Keberhasilan",["Tersedianya data mahasiswa/i aktif Jurusan Fisika FMIPA UNMUL terbaru."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Sekretaris Umum 2026"]]],"id":6,"lem":"IMF"},{"lembaga":"Ikatan Mahasiswa Fisika (IMF)","subbab":"3.1.2","jabatan":"Sekretaris Umum","pj":[{"jabatan":"Sekretaris","nama":"Ade Adriansyah"}],"judul":"MATRIKS KEGIATAN","isi":[["Deskripsi Kegiatan",["Matriks Kegiatan merupakan kegiatan penyusunan matriks dan timeline kegiatan IMF selama satu periode kepengurusan 2026. Matriks kegiatan disusun berdasarkan rancangan program kerja sebagai acuan awal jadwal pelaksanaan kegiatan, sedangkan timeline kegiatan digunakan untuk memantau seluruh agenda organisasi secara berkala, mulai dari rapat, persiapan kegiatan, target pelaksanaan, perubahan jadwal, penundaan, hingga realisasi kegiatan."]],["Tujuan",["Menyusun matriks dan timeline kegiatan IMF 2026 sebagai acuan perencanaan, pemantauan, dan pengendalian pelaksanaan program kerja selama satu periode kepengurusan."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa penyusunan, penjadwalan, dan pemantauan kegiatan IMF 2026."]],["TSO",["Pengurus IMF, HIMAFI, dan HMGF FMIPA UNMUL periode 2026 sebagai pihak yang menggunakan matriks dan timeline kegiatan dalam perencanaan serta pelaksanaan program kerja"]],["Waktu Pelaksanaan",["Disusun pada awal periode kepengurusan dan diperbarui secara berkala selama satu periode kepengurusan 2026"]],["Tempat Pelaksanaan",["Daring"]],["Parameter Keberhasilan",["Tersusunnya matriks kegiatan berdasarkan rancangan program kerja IMF 2026, tersedianya timeline kegiatan yang memuat agenda organisasi mulai dari rapat, persiapan, target pelaksanaan, perubahan jadwal, penundaan, hingga realisasi kegiatan, serta terlaksananya pembaruan timeline secara berkala sebagai acuan pemantauan program kerja."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Sekretaris Umum 2026"]]],"id":7,"lem":"IMF"},{"lembaga":"Ikatan Mahasiswa Fisika (IMF)","subbab":"3.1.3","jabatan":"Bendahara Umum","pj":[{"jabatan":"Bendahara","nama":"Sartina"}],"judul":"KAS WAJIB IMF","isi":[["Deskripsi Kegiatan",["Kas Wajib IMF merupakan program kerja berupa penerimaan setoran kas wajib dari HIMAFI dan HMGF sebagai bentuk kontribusi terhadap kas IMF periode 2026. Setoran kas wajib diterima oleh Bendahara Umum IMF secara berkala untuk menambah pemasukan kas organisasi dan mendukung kebutuhan program kerja selama satu periode kepengurusan."]],["Tujuan",["Menambah pemasukan kas IMF periode 2026 serta mendukung keberlangsungan program kerja dan kebutuhan organisasi."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa penerimaan dan pencatatan setoran kas wajib organisasi."]],["TSO",["HIMAFI dan HMGF sebagai pihak penyetor kas wajib IMF"]],["Waktu Pelaksanaan",["Setiap dua bulan selama satu periode kepengurusan"]],["Tempat Pelaksanaan",["Menyesuaikan"]],["Parameter Keberhasilan",["Terlaksananya penerimaan setoran kas wajib dari HIMAFI dan HMGF secara berkala setiap dua bulan, serta tercatatnya pemasukan kas wajib dalam rekap dan laporan keuangan IMF."]],["Penggunaan Dana",["-"]],["Sumber Dana",["Setoran kas wajib dari HIMAFI dan HMGF"]],["Penanggung Jawab",["Bendahara Umum 2026"]]],"id":8,"lem":"IMF"},{"lembaga":"Ikatan Mahasiswa Fisika (IMF)","subbab":"3.1.3","jabatan":"Bendahara Umum","pj":[{"jabatan":"Bendahara","nama":"Sartina"}],"judul":"LAPORAN KEUANGAN","isi":[["Deskripsi Kegiatan",["Laporan Keuangan merupakan program kerja yang dilaksanakan untuk mencatat dan menyajikan seluruh arus kas IMF tahun 2026 secara berkala, tertib, dan transparan."]],["Tujuan",["Melaporkan seluruh pemasukan, pengeluaran, dan saldo kas IMF tahun 2026 secara transparan kepada pengurus IMF."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa pencatatan dan pelaporan keuangan organisasi secara berkala."]],["TSO",["Pengurus IMF FMIPA UNMUL periode 2026"]],["Waktu Pelaksanaan",["Setiap dua bulan sekali selama satu periode kepengurusan"]],["Tempat Pelaksanaan",["Menyesuaikan"]],["Parameter Keberhasilan",["Tercatat dan tersajikannya seluruh data pemasukan, pengeluaran, dan saldo kas IMF 2026 secara lengkap dan berkala kepada pengurus IMF."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Bendahara Umum 2026"]]],"id":9,"lem":"IMF"},{"lembaga":"Himpunan Mahasiswa Fisika (HIMAFI)","subbab":"3.2.1","jabatan":"Ketua","pj":[{"jabatan":"Ketua","nama":"Muhammad Ridho"}],"judul":"PHYSICS OUTREACH, TRAINING, AND ORIENTATION PROGRAM (PHOTON)","isi":[["Deskripsi Kegiatan",["Physics Outreach, Training, and Orientation Program (PHOTON) merupakan kegiatan seminar dan pelatihan yang membahas kajian seputar fisika."]],["Tujuan",["1. Meningkatkan pemahaman peserta terhadap konsep-konsep fisika melalui kegiatan seminar dan pelatihan.","2. Menambah wawasan peserta serta memperkenalkan perkembangan ilmu fisika.","3. Memberikan wadah pembelajaran melalui kegiatan seminar dan pelatihan bertema fisika."]],["Bentuk atau Sifat Kegiatan",["Internal dan eksternal, berupa seminar dan pelatihan bertema fisika."]],["TSO",["Siswa/i SMA/MA/SMK sederajat dan mahasiswa bidang fisika atau sains yang relevan sesuai sasaran kegiatan"]],["Waktu Pelaksanaan",["Minggu ke-4 Mei 2026"]],["Tempat Pelaksanaan",["FMIPA UNMUL dan/atau lokasi pendukung lainnya"]],["Parameter Keberhasilan",["Terlaksananya rangkaian kegiatan PHOTON sesuai konsep yang telah direncanakan, diikuti oleh peserta sasaran, serta tersampaikannya materi seminar dan/atau pelatihan bertema fisika."]],["Penggunaan Dana",["Rp1.500.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Ketua HIMAFI 2026"]]],"id":10,"lem":"HIMAFI"},{"lembaga":"Himpunan Mahasiswa Fisika (HIMAFI)","subbab":"3.2.2","jabatan":"Sekretaris","pj":[{"jabatan":"Sekretaris","nama":"Felita Agri Pina"}],"judul":"ADMINISTRASI","isi":[["Deskripsi Kegiatan",["Administrasi merupakan kegiatan yang dilaksanakan untuk mengelola kebutuhan administrasi HIMAFI, meliputi surat-menyurat, penyusunan format laporan pertanggungjawaban, serta pengaturan jadwal kegiatan pengurus."]],["Tujuan",["Mengelola dan mendukung kegiatan administrasi HIMAFI selama satu periode kepengurusan."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa pengelolaan administrasi organisasi."]],["TSO",["Pengurus HIMAFI FMIPA UNMUL periode 2026 dan pihak terkait yang membutuhkan layanan administrasi organisasi"]],["Waktu Pelaksanaan",["Selama periode kepengurusan 2026"]],["Tempat Pelaksanaan",["Menyesuaikan"]],["Parameter Keberhasilan",["Terlaksananya pengelolaan administrasi HIMAFI selama satu periode kepengurusan."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Sekretaris HIMAFI 2026"]]],"id":11,"lem":"HIMAFI"},{"lembaga":"Himpunan Mahasiswa Fisika (HIMAFI)","subbab":"3.2.3","jabatan":"Bendahara","pj":[{"jabatan":"Bendahara","nama":"Gusti Annisa Nur Lathiifa"}],"judul":"KAS WAJIB PENGURUS","isi":[["Deskripsi Kegiatan",["Kas Wajib Pengurus merupakan iuran yang diwajibkan bagi seluruh pengurus HIMAFI 2026 selama satu periode kepengurusan sebagai bentuk kontribusi rutin terhadap kas organisasi."]],["Tujuan",["Menambah pemasukan kas HIMAFI 2026 untuk mendukung kebutuhan organisasi selama satu periode kepengurusan."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa pengumpulan iuran wajib pengurus."]],["TSO",["Pengurus HIMAFI FMIPA UNMUL periode 2026"]],["Waktu Pelaksanaan",["Setiap bulan selama satu periode kepengurusan HIMAFI 2026"]],["Tempat Pelaksanaan",["Menyesuaikan"]],["Parameter Keberhasilan",["Terkumpulnya iuran wajib sebagai pemasukan kas HIMAFI 2026 selama satu periode."]],["Penggunaan Dana",["-"]],["Sumber Dana",["Iuran wajib pengurus HIMAFI 2026"]],["Penanggung Jawab",["Bendahara HIMAFI 2026"]]],"id":12,"lem":"HIMAFI"},{"lembaga":"Himpunan Mahasiswa Fisika (HIMAFI)","subbab":"3.2.3","jabatan":"Bendahara","pj":[{"jabatan":"Bendahara","nama":"Gusti Annisa Nur Lathiifa"}],"judul":"LAPORAN KEUANGAN","isi":[["Deskripsi Kegiatan",["Laporan Keuangan merupakan kegiatan yang dilaksanakan untuk mencatat dan menyajikan seluruh arus kas HIMAFI 2026 secara tertib, berkala, dan transparan."]],["Tujuan",["Memudahkan pengelolaan keuangan serta mendukung transparansi dan akuntabilitas dana HIMAFI 2026 kepada pengurus HIMAFI."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa pencatatan dan pelaporan keuangan organisasi."]],["TSO",["Pengurus HIMAFI FMIPA UNMUL periode 2026"]],["Waktu Pelaksanaan",["Setiap dua bulan sekali selama satu periode kepengurusan HIMAFI 2026, menyesuaikan dengan jadwal pelaporan keuangan kas IMF"]],["Tempat Pelaksanaan",["Menyesuaikan"]],["Parameter Keberhasilan",["Tercatat dan tersajikannya data pemasukan, pengeluaran, dan saldo kas HIMAFI 2026 secara berkala kepada pengurus HIMAFI, serta tersedianya rekap keuangan dan bukti transaksi."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Bendahara HIMAFI 2026"]]],"id":13,"lem":"HIMAFI"},{"lembaga":"Himpunan Mahasiswa Fisika (HIMAFI)","subbab":"3.2.4","jabatan":"Departemen Pengembangan Pemberdayaan Internal (PPI)","pj":[{"jabatan":"Kepala Departemen","nama":"Muhammad Azriel Al Gifary"}],"judul":"TEMU ALUMNI","isi":[["Deskripsi Kegiatan",["Temu Alumni merupakan kegiatan tahunan yang diselenggarakan oleh mahasiswa aktif Jurusan Fisika melalui kepanitiaan sebagai wadah silaturahmi antara alumni dan mahasiswa aktif Jurusan Fisika. Kegiatan ini juga menjadi sarana pengembangan mahasiswa dalam kepanitiaan, komunikasi, kerja sama tim, kepemimpinan, dan kreativitas."]],["Tujuan",["1. Memberikan wadah bagi mahasiswa aktif Jurusan Fisika untuk mengembangkan kemampuan kepanitiaan, komunikasi, kepemimpinan, kerja sama tim, dan kreativitas melalui pelaksanaan kegiatan.","2. Mempererat hubungan antara alumni dan mahasiswa aktif sebagai ajang silaturahmi, komunikasi, dan berbagi pengalaman."]],["Bentuk atau Sifat Kegiatan",["Internal dan eksternal, berupa kegiatan silaturahmi alumni dan pengembangan mahasiswa melalui kepanitiaan."]],["TSO",["Mahasiswa aktif dan Alumni Jurusan Fisika FMIPA UNMUL"]],["Waktu Pelaksanaan",["Minggu ke-1 September 2026"]],["Tempat Pelaksanaan",["FMIPA UNMUL dan/atau lokasi pendukung lainnya"]],["Parameter Keberhasilan",["Terlaksananya kegiatan Temu Alumni yang diikuti oleh mahasiswa aktif dan alumni Jurusan Fisika, terlaksananya sesi silaturahmi dan/atau sharing alumni."]],["Penggunaan Dana",["Rp1.000.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Kepala Departemen PPI 2026 dan seluruh anggota departemen"]]],"id":14,"lem":"HIMAFI"},{"lembaga":"Himpunan Mahasiswa Fisika (HIMAFI)","subbab":"3.2.5","jabatan":"Departemen Eksternal","pj":[{"jabatan":"Kepala Departemen","nama":"Devi Marta"}],"judul":"HIMAFI VISIT","isi":[["Deskripsi Kegiatan",["HIMAFI VISIT merupakan kegiatan kunjungan pengurus HIMAFI ke organisasi/instansi luar yang relevan dengan bidang fisika untuk memperluas jaringan, relasi kelembagaan, serta memperoleh informasi yang bermanfaat bagi organisasi dan anggota HIMAFI."]],["Tujuan",["1. Memperluas jaringan HIMAFI dengan pihak luar.","2. Mendapatkan informasi dan pengalaman terkait organisasi/instansi luar."]],["Bentuk atau Sifat Kegiatan",["Eksternal, berupa kegiatan kunjungan ke organisasi/instansi luar yang relevan dengan bidang fisika."]],["TSO",["Pengurus HIMAFI FMIPA UNMUL periode 2026"]],["Waktu Pelaksanaan",["Tentatif"]],["Tempat Pelaksanaan",["Tentatif"]],["Parameter Keberhasilan",["Terlaksananya kunjungan HIMAFI ke organisasi/instansi tujuan, serta terlaksananya sesi diskusi atau pertukaran informasi selama kegiatan."]],["Penggunaan Dana",["Rp800.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Kepala Departemen Eksternal 2026 dan anggota departemen terkait"]]],"id":15,"lem":"HIMAFI"},{"lembaga":"Himpunan Mahasiswa Fisika (HIMAFI)","subbab":"3.2.5","jabatan":"Departemen Eksternal","pj":[{"jabatan":"Kepala Departemen","nama":"Devi Marta"}],"judul":"HIMPACT","isi":[["Deskripsi Kegiatan",["HIMPACT merupakan program kerja kontribusi eksternal HIMAFI yang dilaksanakan melalui kunjungan langsung ke desa atau lingkungan sasaran. Kegiatan ini menjadi wadah bagi mahasiswa Fisika FMIPA UNMUL untuk melaksanakan bentuk pengabdian sederhana melalui kegiatan sosial, edukatif, dan/atau kegiatan lain yang disesuaikan dengan kebutuhan sasaran kegiatan. Program ini bertujuan untuk memperluas peran mahasiswa Fisika FMIPA UNMUL di lingkungan eksternal."]],["Tujuan",["1. Melaksanakan bentuk kontribusi eksternal HIMAFI melalui kegiatan sosial, edukatif, dan/atau kegiatan lain yang disesuaikan dengan kebutuhan sasaran kegiatan.","2. Memberikan wadah bagi mahasiswa Fisika FMIPA UNMUL untuk mengembangkan kepedulian, komunikasi, kerja sama, dan pengalaman dalam kegiatan pengabdian sederhana.","3. Membangun hubungan baik antara HIMAFI dan pihak sasaran kegiatan di lingkungan eksternal."]],["Bentuk atau Sifat Kegiatan",["Eksternal, berupa kunjungan dan kegiatan kontribusi sederhana di desa atau lingkungan sasaran."]],["TSO",["Mahasiswa Fisika FMIPA UNMUL dan pihak sasaran kegiatan di desa atau lingkungan eksternal"]],["Waktu Pelaksanaan",["Tentatif"]],["Tempat Pelaksanaan",["Tentatif"]],["Parameter Keberhasilan",["1. Terlaksananya kegiatan HIMPACT sesuai rencana di desa atau lingkungan sasaran.","2. Terlaksananya bentuk kontribusi sosial, edukatif, dan/atau kegiatan lain sesuai konsep yang telah ditetapkan."]],["Penggunaan Dana",["Rp1.000.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Kepala Departemen Eksternal 2026 dan anggota departemen terkait"]]],"id":16,"lem":"HIMAFI"},{"lembaga":"Himpunan Mahasiswa Fisika (HIMAFI)","subbab":"3.2.6","jabatan":"Departemen Kominfo","pj":[{"jabatan":"Kepala Departemen","nama":"Lisa Widianti"}],"judul":"PHYSICSPRESS","isi":[["Deskripsi Kegiatan",["PHYSICSPRESS merupakan program kerja yang meliputi penyampaian berbagai informasi yang berkaitan dengan kegiatan dan pelaksanaan program kerja HIMAFI, informasi beasiswa, seminar, peringatan hari nasional, informasi akademik, trivia, apresiasi kepada mahasiswa berprestasi, perlombaan, serta penyampaian ucapan wisuda."]],["Tujuan",["Memberikan informasi terkait HIMAFI dan akademik, serta memberikan apresiasi kepada mahasiswa berprestasi dan ucapan selamat kepada mahasiswa wisuda."]],["Bentuk atau Sifat Kegiatan",["Daring, berupa penyampaian informasi dan publikasi melalui media sosial."]],["TSO",["Mahasiswa Fisika FMIPA Universitas Mulawarman dan pengikut Instagram HIMAFI"]],["Waktu Pelaksanaan",["Insidental, menyesuaikan momentum kegiatan, informasi akademik, hari nasional, perlombaan, prestasi, wisuda, dan kebutuhan publikasi HIMAFI"]],["Tempat Pelaksanaan",["Daring"]],["Parameter Keberhasilan",["Terunggahnya seluruh konten reguler pada Instagram HIMAFI dan tersampaikannya informasi kepada mahasiswa Jurusan Fisika serta pengikut Instagram HIMAFI."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Kepala Departemen Kominfo 2026 dan seluruh anggota departemen"]]],"id":17,"lem":"HIMAFI"},{"lembaga":"Himpunan Mahasiswa Fisika (HIMAFI)","subbab":"3.2.6","jabatan":"Departemen Kominfo","pj":[{"jabatan":"Kepala Departemen","nama":"Lisa Widianti"}],"judul":"SEMINAR KOMINFO","isi":[["Deskripsi Kegiatan",["Seminar Kominfo merupakan kegiatan seminar dan lomba desain yang berfokus pada penguatan kreativitas dan kemampuan teknis mahasiswa dalam menghasilkan karya visual yang menarik, komunikatif, dan orisinal. Materi yang disampaikan meliputi prinsip dasar desain, komposisi, warna, tipografi, serta tata letak yang efektif. Kegiatan ini juga mendorong peserta untuk menerapkan kemampuan desain secara mandiri tanpa menggunakan kecerdasan buatan AI, yang direalisasikan melalui lomba desain logo sebagai bentuk penerapan materi."]],["Tujuan",["Mengedukasi peserta mengenai pentingnya pemahaman dan penerapan prinsip desain yang baik, membantu mahasiswa mengembangkan kemampuan dalam menciptakan karya visual yang menarik dan efektif, serta mendorong peserta untuk menghasilkan desain yang kreatif, orisinal, dan komunikatif secara mandiri tanpa menggunakan kecerdasan buatan AI."]],["Bentuk atau Sifat Kegiatan",["Internal dan eksternal, berupa seminar dan lomba desain."]],["TSO",["Mahasiswa FMIPA UNMUL"]],["Waktu Pelaksanaan",["Minggu ke-1 Mei 2026"]],["Tempat Pelaksanaan",["Theater Room"]],["Parameter Keberhasilan",["Terlaksananya Seminar Kominfo sesuai dengan konsep kegiatan yang telah direncanakan, tersampaikannya materi mengenai prinsip dasar desain, komposisi, warna, tipografi, dan tata letak, serta terlaksananya lomba desain logo sebagai bentuk penerapan materi secara mandiri tanpa menggunakan kecerdasan buatan AI."]],["Penggunaan Dana",["Rp700.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Kepala Departemen Kominfo 2026 dan seluruh anggota departemen"]]],"id":18,"lem":"HIMAFI"},{"lembaga":"Himpunan Mahasiswa Fisika (HIMAFI)","subbab":"3.2.7","jabatan":"Departemen Kewirausahaan (KWU)","pj":[{"jabatan":"Kepala Departemen","nama":"Chiara Dhivania Jayaputri"}],"judul":"COMMERCIUM","isi":[["Deskripsi Kegiatan",["Commercium merupakan program kerja wirausaha yang dilaksanakan sebagai upaya menambah pemasukan kas HIMAFI melalui kegiatan penjualan barang dan jasa."]],["Tujuan",["Menambah pemasukan kas HIMAFI melalui kegiatan kewirausahaan yang dilaksanakan selama periode kepengurusan."]],["Bentuk atau Sifat Kegiatan",["Internal dan eksternal, berupa kegiatan penjualan barang dan jasa."]],["TSO",["Mahasiswa FMIPA UNMUL dan/atau umum"]],["Waktu Pelaksanaan",["Dilaksanakan secara berkala sesuai kebutuhan selama periode kepengurusan 2026"]],["Tempat Pelaksanaan",["Menyesuaikan"]],["Parameter Keberhasilan",["Terlaksananya kegiatan Commercium dan bertambahnya pemasukan keuangan HIMAFI."]],["Penggunaan Dana",["Disesuaikan dengan kebutuhan operasional kegiatan usaha"]],["Sumber Dana",["Kas HIMAFI dan/atau iuran pengurus sesuai kebutuhan"]],["Penanggung Jawab",["Kepala Departemen KWU 2026 dan seluruh anggota departemen"]]],"id":19,"lem":"HIMAFI"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.1","jabatan":"Ketua","pj":[{"jabatan":"Ketua","nama":"Muhammad Daffa Dzulfiqar"}],"judul":"WORKSHOP GEOFISIKA","isi":[["Deskripsi Kegiatan",["Workshop Geofisika merupakan kegiatan pelatihan dalam bidang geofisika yang mencakup teori, praktik, serta pemahaman mendalam mengenai software geofisika."]],["Tujuan",["Sebagai wadah untuk meningkatkan pemahaman mahasiswa mengenai metode geofisika, baik dalam akuisisi, pengolahan data, maupun interpretasi, serta untuk mengenalkan Geofisika Universitas Mulawarman kepada pihak eksternal."]],["Bentuk atau Sifat Kegiatan",["Internal dan eksternal, berupa kegiatan pelatihan dalam bidang geofisika."]],["TSO",["Mahasiswa/i Geofisika UNMUL dan mahasiswa/i dari bidang keilmuan terkait di luar Geofisika UNMUL"]],["Waktu Pelaksanaan",["Minggu ke-3 November 2026"]],["Tempat Pelaksanaan",["FMIPA UNMUL"]],["Parameter Keberhasilan",["Terlaksananya Workshop Geofisika sesuai konsep kegiatan, tersampaikannya materi geofisika kepada peserta, serta terlaksananya sesi praktik atau pelatihan penggunaan software/metode geofisika."]],["Penggunaan Dana",["Rp1.000.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Ketua HMGF 2026"]]],"id":20,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.2","jabatan":"Sekretaris","pj":[{"jabatan":"Sekretaris","nama":"Istidoa"}],"judul":"ADMINISTRASI","isi":[["Deskripsi Kegiatan",["Administrasi merupakan kegiatan yang dilaksanakan untuk mengatur, menyiapkan, dan mendata surat masuk, surat keluar, serta dokumen-dokumen yang diperlukan HMGF."]],["Tujuan",["Mengarsipkan surat masuk, surat keluar, serta dokumen-dokumen lainnya yang diperlukan HMGF."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa pengelolaan administrasi organisasi."]],["TSO",["Pengurus HMGF periode 2026 dan pihak terkait yang membutuhkan layanan administrasi organisasi"]],["Waktu Pelaksanaan",["Selama satu periode kepengurusan 2026"]],["Tempat Pelaksanaan",["Menyesuaikan"]],["Parameter Keberhasilan",["Terlaksananya pengelolaan administrasi HMGF, meliputi surat masuk, surat keluar, dan dokumen lainnya selama satu periode kepengurusan."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Sekretaris HMGF 2026"]]],"id":21,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.3","jabatan":"Bendahara","pj":[{"jabatan":"Bendahara","nama":"Diva Sidra Nathania"}],"judul":"IURAN BULANAN","isi":[["Deskripsi Kegiatan",["Iuran Bulanan merupakan iuran kas yang diwajibkan bagi seluruh pengurus HMGF setiap bulan selama satu periode kepengurusan."]],["Tujuan",["Mendukung pelaksanaan tugas, kegiatan, dan program kerja yang menunjang kelancaran HMGF."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa pengumpulan iuran kas pengurus."]],["TSO",["Pengurus HMGF periode 2026"]],["Waktu Pelaksanaan",["Setiap bulan selama satu periode kepengurusan 2026"]],["Tempat Pelaksanaan",["Menyesuaikan"]],["Parameter Keberhasilan",["Terkumpulnya iuran bulanan sebagai pemasukan kas HMGF selama satu periode kepengurusan 2026."]],["Penggunaan Dana",["-"]],["Sumber Dana",["Iuran bulanan pengurus HMGF 2026"]],["Penanggung Jawab",["Bendahara HMGF 2026"]]],"id":22,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.3","jabatan":"Bendahara","pj":[{"jabatan":"Bendahara","nama":"Diva Sidra Nathania"}],"judul":"PELAPORAN KEUANGAN","isi":[["Deskripsi Kegiatan",["Pelaporan Keuangan merupakan kegiatan yang dilaksanakan untuk mencatat dan menyajikan seluruh arus kas HMGF tahun 2026 secara tertib, berkala, dan transparan."]],["Tujuan",["Melaporkan seluruh pemasukan, pengeluaran, dan saldo kas HMGF tahun 2026 secara transparan dan berkala kepada pengurus HMGF."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa pencatatan dan pelaporan keuangan organisasi secara berkala."]],["TSO",["Pengurus HMGF periode 2026"]],["Waktu Pelaksanaan",["Setiap dua bulan sekali selama satu periode kepengurusan HMGF 2026, menyesuaikan dengan jadwal pelaporan keuangan kas IMF"]],["Tempat Pelaksanaan",["Menyesuaikan"]],["Parameter Keberhasilan",["Tercatat dan tersajikannya seluruh data pemasukan, pengeluaran, dan saldo kas HMGF 2026 secara lengkap dan berkala kepada pengurus HMGF."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Bendahara HMGF 2026"]]],"id":23,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.4","jabatan":"Departemen Internal","pj":[{"jabatan":"Kepala Departemen","nama":"Tomy Mangapul Simamora"}],"judul":"CEREMONIAL GRADUATION","isi":[["Deskripsi Kegiatan",["Ceremonial Graduation merupakan kegiatan pemberian apresiasi kepada mahasiswa Program Studi Geofisika yang wisuda pada tahun 2026 dalam bentuk ucapan dan bentuk apresiasi."]],["Tujuan",["1. Memberikan apresiasi dan ucapan selamat kepada mahasiswa Program Studi Geofisika yang wisuda pada tahun 2026.","2. Membangun kedekatan antarangkatan di Program Studi Geofisika serta memberikan motivasi kepada mahasiswa yang masih berproses dalam memperoleh gelar sarjana."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa kegiatan apresiasi kepada wisudawan Program Studi Geofisika secara luring."]],["TSO",["Wisudawan Program Studi Geofisika tahun 2026 dan mahasiswa aktif Program Studi Geofisika Universitas Mulawarman"]],["Waktu Pelaksanaan",["Wisuda Gelombang I 2026;","Wisuda Gelombang II 2026;","Wisuda Gelombang III 2026;","Wisuda Gelombang IV 2026;"]],["Tempat Pelaksanaan",["GOR 27 September UNMUL dan/atau area sekitar lokasi pelaksanaan wisuda"]],["Parameter Keberhasilan",["1. Tersampaikannya apresiasi dan ucapan selamat kepada mahasiswa Program Studi Geofisika yang wisuda pada tahun 2026.","2. Terlaksananya kegiatan apresiasi dan dokumentasi bersama antara wisudawan dan mahasiswa aktif Program Studi Geofisika."]],["Penggunaan Dana",["Rp500.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Kepala Departemen Internal 2026 dan seluruh anggota departemen"]]],"id":24,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.5","jabatan":"Departemen Eksternal","pj":[{"jabatan":"Kepala Departemen","nama":"Aditya Gilang Ramadhan"}],"judul":"FIELD TRIP GEOFISIKA","isi":[["Deskripsi Kegiatan",["Field Trip Geofisika merupakan kegiatan lapangan dalam bidang geofisika yang dilaksanakan untuk mengamati dan mempelajari fenomena geologi dan geofisika di lokasi tertentu. Kegiatan ini menjadi sarana pembelajaran langsung bagi peserta untuk menghubungkan teori yang diperoleh dengan kondisi lapangan."]],["Tujuan",["Memberikan kesempatan kepada peserta untuk mengamati secara langsung fenomena geologi dan geofisika serta membantu menyelaraskan teori dengan kondisi lapangan."]],["Bentuk atau Sifat Kegiatan",["Eksternal, berupa kegiatan pembelajaran lapangan dalam bidang geofisika."]],["TSO",["Umum"]],["Waktu Pelaksanaan",["Minggu ke-2 Juni 2026"]],["Tempat Pelaksanaan",["Tentatif"]],["Parameter Keberhasilan",["Terlaksananya kegiatan Field Trip Geofisika di lokasi yang ditetapkan, peserta mengikuti observasi lapangan, serta terlaksananya pembelajaran mengenai fenomena geologi dan geofisika sesuai konsep kegiatan."]],["Penggunaan Dana",["Rp1.200.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Kepala Departemen Eksternal 2026 dan seluruh anggota departemen"]]],"id":25,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.5","jabatan":"Departemen Eksternal","pj":[{"jabatan":"Kepala Departemen","nama":"Aditya Gilang Ramadhan"}],"judul":"PENDELEGASIAN GEOFISIKA","isi":[["Deskripsi Kegiatan",["Pendelegasian Geofisika merupakan program kerja yang dilaksanakan untuk mengirimkan atau merekomendasikan mahasiswa/i aktif Geofisika UNMUL sebagai perwakilan dalam perlombaan, kegiatan akademik, atau kegiatan eksternal yang relevan dengan bidang geofisika dan geologi. Program ini dilaksanakan secara insidental sesuai dengan adanya informasi kegiatan, kebutuhan delegasi, dan kesiapan peserta."]],["Tujuan",["Memberikan kesempatan kepada mahasiswa/i Geofisika untuk berpartisipasi dalam perlombaan, kegiatan akademik, atau kegiatan eksternal yang relevan, serta menambah pengalaman dan wawasan mahasiswa/i Geofisika."]],["Bentuk atau Sifat Kegiatan",["Eksternal, berupa pendelegasian mahasiswa/i Geofisika dalam perlombaan, seminar, pelatihan, forum akademik, atau kegiatan lain yang relevan dengan bidang geofisika dan geologi."]],["TSO",["Mahasiswa/i aktif Geofisika UNMUL"]],["Waktu Pelaksanaan",["Insidental, menyesuaikan informasi perlombaan, undangan kegiatan, atau agenda eksternal yang relevan dengan bidang geofisika dan geologi"]],["Tempat Pelaksanaan",["Menyesuaikan"]],["Parameter Keberhasilan",["Terlaksananya pendelegasian mahasiswa/i aktif Geofisika UNMUL pada perlombaan atau kegiatan eksternal yang relevan dengan bidang geofisika/geologi, serta tersedianya bukti keikutsertaan sebagai bentuk keterlaksanaan program."]],["Penggunaan Dana",["Rp450.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Kepala Departemen Eksternal 2026 dan anggota departemen terkait"]]],"id":26,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.6","jabatan":"Departemen Pengembangan Sumber Daya Manusia (PSDM)","pj":[{"jabatan":"Kepala Departemen","nama":"Jhonatan Aditya Putra"}],"judul":"COMMUNICATION GATHERING","isi":[["Deskripsi Kegiatan",["Communication Gathering merupakan kegiatan yang diselenggarakan oleh mahasiswa aktif Jurusan Fisika sebagai wadah untuk mendukung pengembangan mahasiswa melalui kepanitiaan yang dijalankan, sekaligus mempererat hubungan antarmahasiswa aktif Jurusan Fisika. Kegiatan ini dilaksanakan sebagai sarana membangun keakraban, komunikasi, kerja sama, serta rasa kekeluargaan di lingkungan Jurusan Fisika."]],["Tujuan",["1. Memberikan peluang bagi mahasiswa aktif Jurusan Fisika untuk mengembangkan diri melalui pelaksanaan kepanitiaan, melatih kemampuan komunikasi, jiwa kepemimpinan, kemampuan bekerja sama dalam tim, serta mendukung kreativitas mahasiswa.","2. Mempererat hubungan antarmahasiswa Jurusan Fisika sebagai wadah kebersamaan, komunikasi, dan penguatan solidaritas di lingkungan Jurusan Fisika."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa kegiatan kebersamaan dan pengembangan mahasiswa melalui kepanitiaan."]],["TSO",["Mahasiswa aktif Jurusan Fisika FMIPA UNMUL, dengan sasaran utama tiga angkatan terakhir"]],["Waktu Pelaksanaan",["Minggu ke-3 Mei 2026"]],["Tempat Pelaksanaan",["Tentatif"]],["Parameter Keberhasilan",["Terlaksananya kegiatan Communication Gathering yang diikuti oleh mahasiswa aktif Jurusan Fisika dari tiga angkatan terakhir, terlaksananya kegiatan kebersamaan dan/atau penguatan hubungan antarmahasiswa, serta terlaksananya proses kepanitiaan sebagai wadah pengembangan mahasiswa."]],["Penggunaan Dana",["Rp500.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Kepala Departemen PSDM 2026 dan seluruh anggota departemen"]]],"id":27,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.7","jabatan":"Departemen Kewirausahaan (KWU)","pj":[{"jabatan":"Kepala Departemen","nama":"Elisabeth Ida Yanti"}],"judul":"GEOPHYSICS STORE","isi":[["Deskripsi Kegiatan",["Geophysics Store merupakan program kerja kewirausahaan HMGF yang dilaksanakan sebagai upaya menambah pemasukan kas melalui kegiatan penjualan produk dan/atau jasa."]],["Tujuan",["Menambah pemasukan kas HMGF melalui kegiatan kewirausahaan selama periode kepengurusan."]],["Bentuk atau Sifat Kegiatan",["Internal dan eksternal, berupa kegiatan usaha melalui penjualan produk dan/atau jasa secara daring maupun luring."]],["TSO",["Mahasiswa/i Program Studi Geofisika Universitas Mulawarman dan umum"]],["Waktu Pelaksanaan",["Insidental"]],["Tempat Pelaksanaan",["Menyesuaikan"]],["Parameter Keberhasilan",["Terlaksananya kegiatan Geophysics Store melalui penjualan produk dan/atau jasa, serta bertambahnya pemasukan kas HMGF."]],["Penggunaan Dana",["Disesuaikan dengan kebutuhan operasional kegiatan usaha"]],["Sumber Dana",["Dana Departemen Kewirausahaan HMGF dan/atau kas HMGF"]],["Penanggung Jawab",["Kepala Departemen Kewirausahaan 2026 dan anggota departemen terkait"]]],"id":28,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.7","jabatan":"Departemen Kewirausahaan (KWU)","pj":[{"jabatan":"Kepala Departemen","nama":"Elisabeth Ida Yanti"}],"judul":"GEOSTARTUP CLASS","isi":[["Deskripsi Kegiatan",["GeoStartup Class merupakan program kerja dari Departemen Kewirausahaan yang berbentuk kelas atau pelatihan untuk mengembangkan ide bisnis di kalangan mahasiswa."]],["Tujuan",["Memberikan pengetahuan dan keterampilan kepada mahasiswa agar mampu mengembangkan ide bisnis dan menciptakan peluang usaha."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa kegiatan kelas atau pelatihan pengembangan ide bisnis."]],["TSO",["Mahasiswa/i Program Studi Geofisika UNMUL"]],["Waktu Pelaksanaan",["Minggu ke-3 Oktober 2026"]],["Tempat Pelaksanaan",["Tentatif"]],["Parameter Keberhasilan",["Terlaksananya kegiatan GeoStartup Class sesuai konsep yang telah direncanakan, tersampaikannya materi mengenai pengembangan ide bisnis, serta terlaksananya penyusunan atau pembahasan ide bisnis sederhana oleh peserta."]],["Penggunaan Dana",["Rp700.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Kepala Departemen Kewirausahaan 2026 dan anggota departemen terkait"]]],"id":29,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.8","jabatan":"Departemen Media dan Informasi (MEDINFO)","pj":[{"jabatan":"Kepala Departemen","nama":"Destyara Zalfa"}],"judul":"GEO MEDIA","isi":[["Deskripsi Kegiatan",["Geo Media merupakan program pengelolaan media dan informasi HMGF yang mencakup penyebaran informasi program kerja himpunan, informasi beasiswa, apresiasi mahasiswa berprestasi, dokumentasi kegiatan, publikasi Rabu Korsa, konten media sosial Instagram dan TikTok, serta ucapan wisuda."]],["Tujuan",["Menyediakan informasi terkait kepengurusan dan kegiatan himpunan secara tertata serta mendukung citra kegiatan HMGF melalui media sosial."]],["Bentuk atau Sifat Kegiatan",["Eksternal, berupa penyampaian informasi dan pengelolaan media sosial himpunan."]],["TSO",["Mahasiswa Geofisika, umum, dan audiens media sosial HMGF"]],["Waktu Pelaksanaan",["Insidental"]],["Tempat Pelaksanaan",["Media sosial Instagram dan TikTok HMGF"]],["Parameter Keberhasilan",["Terunggahnya informasi kegiatan, dokumentasi, apresiasi, dan konten media sosial HMGF melalui Instagram dan/atau TikTok sesuai kebutuhan publikasi."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Kepala Departemen MEDINFO 2026 beserta seluruh anggota departemen"]]],"id":30,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.8","jabatan":"Departemen Media dan Informasi (MEDINFO)","pj":[{"jabatan":"Kepala Departemen","nama":"Destyara Zalfa"}],"judul":"KALENDER GEO","isi":[["Deskripsi Kegiatan",["Kalender Geo merupakan program kerja yang dilaksanakan untuk memperingati hari-hari besar nasional, tanggal merah, dan hari-hari penting lainnya melalui unggahan pada akun Instagram HMGF."]],["Tujuan",["Memberikan informasi dan pengingat terkait hari-hari besar nasional, tanggal merah, dan hari penting lainnya kepada audiens media sosial HMGF."]],["Bentuk atau Sifat Kegiatan",["Eksternal, berupa penyampaian informasi dan peringatan hari-hari penting melalui media sosial."]],["TSO",["Umum dan audiens media sosial Instagram @geofisikaunmul"]],["Waktu Pelaksanaan",["Insidental"]],["Tempat Pelaksanaan",["Media sosial Instagram @geofisikaunmul"]],["Parameter Keberhasilan",["Terunggahnya informasi peringatan hari besar nasional, tanggal merah, dan hari penting lainnya melalui Instagram HMGF sesuai tanggal atau momentum yang ditetapkan."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Kepala Departemen MEDINFO 2026 dan anggota departemen terkait"]]],"id":31,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.9","jabatan":"Departemen Ilmu Pengetahuan dan Teknologi (IPTEK)","pj":[{"jabatan":"Kepala Departemen","nama":"Rahma Martina Fitri"}],"judul":"IPTEK TALKS","isi":[["Deskripsi Kegiatan",["IPTEK Talks merupakan kegiatan seminar geofisika yang membahas isu-isu terkini dalam ilmu pengetahuan dan teknologi geofisika serta bidang keilmuan terkait."]],["Tujuan",["1. Memberikan wadah bagi mahasiswa untuk memperoleh wawasan mengenai isu-isu terkini dalam geofisika dan bidang keilmuan terkait.","2. Memfasilitasi interaksi antara mahasiswa dan pemateri melalui penyampaian materi serta sesi tanya jawab."]],["Bentuk atau Sifat Kegiatan",["Internal, berupa kegiatan seminar mengenai isu-isu terkini dalam geofisika dan bidang keilmuan terkait."]],["TSO",["Mahasiswa Jurusan Fisika FMIPA UNMUL angkatan 2025 sebagai peserta kegiatan"]],["Waktu Pelaksanaan",["Minggu ke-2 Mei 2026"]],["Tempat Pelaksanaan",["Tentatif"]],["Parameter Keberhasilan",["Terlaksananya IPTEK Talks minimal satu kali selama satu periode kepengurusan, tersampaikannya materi mengenai isu-isu terkini dalam geofisika dan bidang keilmuan terkait, serta terlaksananya sesi tanya jawab antara peserta dan pemateri."]],["Penggunaan Dana",["Rp650.000,00"]],["Sumber Dana",["RAB FMIPA UNMUL"]],["Penanggung Jawab",["Kepala Departemen IPTEK 2026 beserta seluruh anggota departemen"]]],"id":32,"lem":"HMGF"},{"lembaga":"Himpunan Mahasiswa Geofisika (HMGF)","subbab":"3.3.9","jabatan":"Departemen Ilmu Pengetahuan dan Teknologi (IPTEK)","pj":[{"jabatan":"Kepala Departemen","nama":"Rahma Martina Fitri"}],"judul":"G-CORNER","isi":[["Deskripsi Kegiatan",["G-Corner merupakan program kerja yang dilaksanakan untuk menyampaikan informasi umum mengenai ilmu geofisika melalui unggahan media sosial. Program ini menjadi sarana penyebaran informasi geofisika yang mudah diakses dan dipahami oleh mahasiswa serta audiens media sosial HMGF."]],["Tujuan",["1. Memberikan informasi umum mengenai ilmu geofisika kepada mahasiswa dan audiens media sosial HMGF.","2. Membuat informasi geofisika lebih mudah diakses dan dipahami melalui media sosial."]],["Bentuk atau Sifat Kegiatan",["Eksternal, berupa penyampaian informasi geofisika melalui media sosial."]],["TSO",["Umum dan audiens media sosial HMGF"]],["Waktu Pelaksanaan",["Insidental"]],["Tempat Pelaksanaan",["Media sosial Instagram @geofisikaunmul"]],["Parameter Keberhasilan",["Terunggahnya informasi umum mengenai ilmu geofisika melalui media sosial Instagram @geofisikaunmul."]],["Penggunaan Dana",["-"]],["Sumber Dana",["-"]],["Penanggung Jawab",["Kepala Departemen IPTEK 2026 beserta seluruh anggota departemen"]]],"id":33,"lem":"HMGF"}]</script>
+<script>
+"use strict";
+const PROKER = JSON.parse(document.getElementById("data").textContent);
+const LEM = ["IMF","HIMAFI","HMGF"];
+const LEM_FULL = {IMF:"IKATAN MAHASISWA FISIKA",HIMAFI:"HIMPUNAN MAHASISWA FISIKA",HMGF:"HIMPUNAN MAHASISWA GEOFISIKA"};
+const LEM_NAMA = {IMF:"Ikatan Mahasiswa Fisika",HIMAFI:"Himpunan Mahasiswa Fisika",HMGF:"Himpunan Mahasiswa Geofisika"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Math.round(n).toLocaleString("id-ID");
+const rp = n => "Rp" + fmt(n) + ",00";
+const num = v => { const n = Number(String(v).replace(/[^\d]/g,"")); return isFinite(n) ? n : 0; };
+
+/* ---------- terbilang (sama dengan terbilang.py) ---------- */
+const SAT = ["","Satu","Dua","Tiga","Empat","Lima","Enam","Tujuh","Delapan","Sembilan","Sepuluh","Sebelas"];
+function eja(n){
+  if(n<12) return SAT[n];
+  if(n<20) return eja(n-10)+" Belas";
+  if(n<100) return (eja(Math.floor(n/10))+" Puluh "+eja(n%10)).trim();
+  if(n<200) return ("Seratus "+eja(n-100)).trim();
+  if(n<1000) return (eja(Math.floor(n/100))+" Ratus "+eja(n%100)).trim();
+  if(n<2000) return ("Seribu "+eja(n-1000)).trim();
+  if(n<1e6) return (eja(Math.floor(n/1000))+" Ribu "+eja(n%1000)).trim();
+  if(n<1e9) return (eja(Math.floor(n/1e6))+" Juta "+eja(n%1e6)).trim();
+  return (eja(Math.floor(n/1e9))+" Miliar "+eja(n%1e9)).trim();
+}
+const terbilang = n => n===0 ? "Nol Rupiah" : eja(Math.round(n)).replace(/\s+/g," ")+" Rupiah";
+
+/* ---------- pembulatan ----------
+   Urutan: (1) hitung sisa dana = dana masuk − total sesuai nota;
+   (2) kalau sisa sudah bulat ratusan, tidak ada yang dibulatkan;
+   (3) kalau belum, baru cari item nota yang bisa dibulatkan:
+       sesedikit mungkin item, lalu selisih sekecil mungkin. */
+const mod100 = v => ((v % 100) + 100) % 100;
+function hitungPembulatan(items, dana){
+  // items: [{key,total,batal}] ; hasil: {map:{key:{status,baru,dari,pecahan}}, ok, selisih, sisaAwal, perlu}
+  const asli = items.reduce((a,it)=>a + it.total, 0);
+  const sisaAwal = dana - asli;
+  const res = {map:{}, ok:true, selisih:0, sisaAwal, perlu:false};
+  const pec = items.filter(it => it.total % 100 !== 0);
+  pec.forEach(it => res.map[it.key] = {status:"pair"});
+  if(mod100(sisaAwal) === 0) return res;           // sisa dana sudah bulat: selesai
+  res.perlu = true;
+  const cand = pec.filter(it => !it.batal);
+  pec.filter(it => it.batal).forEach(it => res.map[it.key] = {status:"off"});
+  const d = it => { const f = it.total % 100; return f >= 50 ? 100 - f : -f; };
+  let best = null;
+  const n = Math.min(cand.length, 16);
+  const pool = cand.slice(0, n);
+  for(let k=1; k<=n && !best; k++){
+    const idx = [...Array(k).keys()];
+    while(true){
+      const sub = idx.map(i => pool[i]);
+      const sisaBaru = sisaAwal - sub.reduce((a,it)=>a + d(it), 0);
+      if(mod100(sisaBaru) === 0){
+        const s = sub.reduce((a,it)=>a + d(it), 0);
+        if(!best || Math.abs(s) < Math.abs(best.s)) best = {sub, s};
+      }
+      let i = k-1; while(i>=0 && idx[i]===n-k+i) i--; if(i<0) break;
+      idx[i]++; for(let j=i+1;j<k;j++) idx[j]=idx[j-1]+1;
+    }
+  }
+  if(!best){ res.ok = false; return res; }
+  best.sub.forEach(it => res.map[it.key] = {status:"rnd", baru: it.total + d(it), dari: it.total, pecahan: it.total % 100});
+  res.selisih = best.s;
+  return res;
+}
+
+/* ---------- state ---------- */
+const KEY = "lpj-imf-proto-v1";
+function blank(p){ return {ev:{kondisi:"",kendala:"",saran:""}, dok:[], dana: /Rp/.test(isiField(p,"Penggunaan Dana")), sumber:[{nama: isiField(p,"Sumber Dana").replace(/^-$/,"") || "", nominal:0}], nota:[], selesai:null, ubah:false}; }
+function isiField(p, lab){ const f = p.isi.find(x => x[0]===lab); return f ? f[1].join(" ") : ""; }
+let S = {lem:"IMF", jab:null, sel:3, tab:"ev", pt:"bab3", d:{}};
+function D(id = S.sel){ if(!S.d[id]) S.d[id] = blank(PROKER[id]); return S.d[id]; }
+
+function contohMubes(){
+  const x = D(3);
+  x.contoh = true;
+  x.ev = {
+    kondisi:"Contoh: Terlaksana Musyawarah Besar Ikatan Mahasiswa Fisika pada tanggal 28–29 November 2026 di Ruang Avogadro, Gedung D FMIPA UNMUL. Forum meninjau AD/ART, GBHO, dan GBHK IMF, HIMAFI, dan HMGF, serta memilih Ketua Umum IMF, Ketua HIMAFI, dan Ketua HMGF periode berikutnya.",
+    kendala:"Contoh: Beberapa sidang komisi melewati waktu yang dijadwalkan sehingga sidang pleno dimulai terlambat.",
+    saran:"Contoh: Bahan sidang dibagikan paling lambat tiga hari sebelum forum agar pembahasan di komisi lebih singkat."
+  };
+  x.dok = [{src:svgFoto("Sidang Pleno"),cap:"Sidang pleno"},{src:svgFoto("Foto Bersama"),cap:"Foto bersama"}];
+  x.dana = true;
+  x.sumber = [{nama:"RAB FMIPA UNMUL",nominal:500000},{nama:"Kas IMF",nominal:300000}];
+  x.nota = [
+    {toko:"Toko contoh A", foto:svgNota("Toko contoh A"), items:[
+      {nama:"Air Mineral", qty:2, satuan:"dus", harga:20000},
+      {nama:"Kertas HVS A4", qty:1, satuan:"rim", harga:55000}]},
+    {toko:"Toko contoh B", foto:svgNota("Toko contoh B"), items:[
+      {nama:"Tango Wafer Susu Vanila", qty:1, satuan:"pcs", harga:10450},
+      {nama:"Tango Wafer Cokelat", qty:1, satuan:"pcs", harga:10450},
+      {nama:"Cleo Mini", qty:7, satuan:"botol", harga:2075}]},
+    {toko:"Katering contoh C", foto:svgNota("Katering contoh C"), items:[
+      {nama:"Nasi Kotak Peserta dan Panitia", qty:40, satuan:"kotak", harga:15000}]}
+  ];
+}
+function svgFoto(t){
+  return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='#cfd8e3'/><circle cx='120' cy='130' r='34' fill='#9fb0c4'/><circle cx='200' cy='120' r='38' fill='#8fa3ba'/><circle cx='280' cy='132' r='34' fill='#9fb0c4'/><rect x='70' y='170' width='260' height='90' rx='30' fill='#8fa3ba'/><text x='200' y='290' font-family='sans-serif' font-size='18' text-anchor='middle' fill='#425066'>CONTOH · ${t}</text></svg>`);
+}
+function svgNota(t){
+  let lines = ""; for(let i=0;i<9;i++) lines += `<rect x='30' y='${70+i*22}' width='${150+(i*37)%90}' height='8' fill='#c9c9c9'/><rect x='250' y='${70+i*22}' width='50' height='8' fill='#c9c9c9'/>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='330' height='330'><rect width='330' height='330' fill='#fbfaf6'/><text x='165' y='40' font-family='monospace' font-size='16' text-anchor='middle' fill='#444'>${t}</text>${lines}<text x='165' y='310' font-family='monospace' font-size='13' text-anchor='middle' fill='#999'>CONTOH NOTA</text></svg>`);
+}
+
+try { const raw = localStorage.getItem(KEY); if(raw){ const o = JSON.parse(raw); if(o && o.d) S = Object.assign(S, o); } } catch(e) {}
+if(!S.d[3]) contohMubes();
+function simpanDraf(){
+  try {
+    const lite = JSON.parse(JSON.stringify(S, (k,v) => (k==="src"||k==="foto") && typeof v==="string" && v.startsWith("data:image/") && !v.startsWith("data:image/svg") ? undefined : v));
+    localStorage.setItem(KEY, JSON.stringify(lite));
+  } catch(e) {}
+}
+
+/* ---------- hitung keuangan ---------- */
+function hitung(x){
+  const flat = [];
+  x.nota.forEach((n,ni) => n.items.forEach((it,ii) => flat.push({key:ni+"-"+ii, ni, ii, it, total: num(it.qty)*num(it.harga), batal: !!it.batal})));
+  const dana = x.sumber.reduce((a,s)=>a+num(s.nominal),0);
+  const r = hitungPembulatan(flat, dana);
+  const asli = flat.reduce((a,f)=>a+f.total,0);
+  const akhir = flat.reduce((a,f)=>a + ((r.map[f.key]||{}).status==="rnd" ? r.map[f.key].baru : f.total), 0);
+  return {flat, r, dana, asli, akhir, sisa: dana - akhir};
+}
+
+/* ---------- render: pilih proker ---------- */
+function renderPilih(){
+  $("#seg-lem").innerHTML = LEM.map(l => `<button type="button" data-lem="${l}" aria-pressed="${S.lem===l}">${l}</button>`).join("");
+  const jabs = [...new Set(PROKER.filter(p=>p.lem===S.lem).map(p=>p.subbab+"|"+p.jabatan))];
+  if(!S.jab || !jabs.includes(S.jab)) S.jab = jabs[0];
+  $("#sel-jab").innerHTML = jabs.map(j => { const [sb,nm] = j.split("|"); return `<option value="${esc(j)}" ${j===S.jab?"selected":""}>${esc(sb)} ${esc(nm)}</option>`; }).join("");
+  const list = PROKER.filter(p => p.lem===S.lem && p.subbab+"|"+p.jabatan===S.jab);
+  if(!list.some(p=>p.id===S.sel)) S.sel = list[0].id;
+  $("#plist").innerHTML = list.map(p => {
+    const x = S.d[p.id];
+    const st = !x ? `<span class="pill">Belum diisi</span>` : x.selesai && !x.ubah ? `<span class="pill ok">Tertulis ${esc(x.selesai)}</span>` : `<span class="pill draf">Draf</span>`;
+    return `<button type="button" class="pitem" data-id="${p.id}" aria-pressed="${p.id===S.sel}"><b>${esc(p.judul)}</b>${st}</button>`;
+  }).join("");
+}
+
+/* ---------- render: evaluasi ---------- */
+function renderEv(){
+  const p = PROKER[S.sel], x = D();
+  $("#isi-sub").innerHTML = `${esc(p.judul)} · ${esc(p.subbab)} ${esc(p.jabatan)} · ${esc(p.pj.map(o=>o.nama).join(", "))}` + (x.contoh ? ` <span class="ex">Data contoh</span>` : "");
+  $("#pane-ev").innerHTML = `
+    ${x.contoh ? `<p class="note">Isian di bawah adalah contoh untuk memperlihatkan cara kerja form. <button class="addline" id="btn-clear" type="button" style="padding:0">Kosongkan contoh</button></p>` : ""}
+    <div><label class="lbl" for="ev-kondisi">Kondisi Riil</label><textarea id="ev-kondisi" data-ev="kondisi" rows="5" placeholder="Waktu dan tempat pelaksanaan, rangkaian kegiatan, jumlah peserta, dana masuk dan realisasinya.">${esc(x.ev.kondisi)}</textarea></div>
+    <div><label class="lbl" for="ev-kendala">Kendala</label><textarea id="ev-kendala" data-ev="kendala" rows="3">${esc(x.ev.kendala)}</textarea></div>
+    <div><label class="lbl" for="ev-saran">Saran</label><textarea id="ev-saran" data-ev="saran" rows="3">${esc(x.ev.saran)}</textarea></div>
+    <div>
+      <span class="lbl">Dokumentasi</span>
+      <div class="drop" id="drop-dok" tabindex="0" role="button" aria-label="Unggah foto dokumentasi">Tarik foto ke sini atau <strong>pilih foto</strong><br><small>Bisa beberapa foto sekaligus. Beri keterangan di bawah setiap foto.</small></div>
+      <div class="thumbs" style="margin-top:10px">${x.dok.map((f,i) => `
+        <div class="thumb"><img src="${f.src}" alt="${esc(f.cap||"Foto dokumentasi")}">
+          <div class="tb"><input type="text" id="cap-${i}" data-cap="${i}" value="${esc(f.cap)}" placeholder="Keterangan foto" aria-label="Keterangan foto ${i+1}"><button class="x" data-deldok="${i}" type="button" aria-label="Hapus foto">×</button></div></div>`).join("")}
+      </div>
+    </div>`;
+}
+
+/* ---------- render: keuangan ---------- */
+function renderKeu(){
+  const x = D();
+  const pdana = isiField(PROKER[S.sel],"Penggunaan Dana");
+  let h = `<label class="toggle"><input type="checkbox" id="keu-dana" ${x.dana?"checked":""}> Kegiatan ini memakai dana</label>
+    <p class="hint">Rencana di Bab 3: Penggunaan Dana ${esc(pdana||"-")}. Jika tidak memakai dana, Lampiran 3 untuk proker ini tidak dibuat.</p>`;
+  if(x.dana){
+    h += `<div><span class="lbl">Dana masuk</span><div class="stack" style="gap:8px">${x.sumber.map((s,i)=>`
+        <div class="src"><input type="text" id="src-n-${i}" data-src="${i}" data-f="nama" value="${esc(s.nama)}" placeholder="Sumber dana, mis. RAB FMIPA UNMUL" aria-label="Sumber dana ${i+1}">
+        <input type="text" inputmode="numeric" id="src-v-${i}" data-src="${i}" data-f="nominal" value="${s.nominal?fmt(s.nominal):""}" placeholder="Nominal" aria-label="Nominal ${i+1}">
+        <button class="x" data-delsrc="${i}" type="button" aria-label="Hapus sumber">×</button></div>`).join("")}
+      </div><button class="addline" id="add-src" type="button">+ Tambah sumber dana</button></div>
+      <div><span class="lbl">Nota belanja</span><p class="hint" style="margin-bottom:10px">Satu kartu untuk satu nota. Foto nota diunggah per kartu, lalu masuk ke kolom Bukti/Nota di samping itemnya.</p>
+      <div class="stack">${x.nota.map((n,ni)=>notaCard(n,ni)).join("")}</div>
+      <button class="btn" id="add-nota" type="button" style="margin-top:10px">+ Tambah nota</button></div>
+      <div class="sum" id="sum"></div>
+      <p class="note" id="sum-note"></p>`;
+  }
+  $("#pane-keu").innerHTML = h;
+  if(x.dana) updateHitung();
+}
+function notaCard(n, ni){
+  return `<div class="nota">
+    <div class="nota-h"><span class="no">Nota ${ni+1}</span>
+      <input type="text" id="toko-${ni}" data-toko="${ni}" value="${esc(n.toko)}" placeholder="Nama toko" aria-label="Nama toko nota ${ni+1}">
+      <button class="fbtn ${n.foto?"has":""}" data-upnota="${ni}" type="button">${n.foto?"✓ Foto nota":"Unggah foto nota"}</button>
+      <span class="sp"></span><button class="x" data-delnota="${ni}" type="button" aria-label="Hapus nota">Hapus</button></div>
+    ${n.foto?`<div class="nota-img"><img src="${n.foto}" alt="Foto nota ${esc(n.toko)}"><span class="hint">Foto nota ${esc(n.toko||"")} tersimpan.</span></div>`:""}
+    <div class="scroll"><table class="it"><thead><tr><th>Item</th><th>Qty</th><th>Satuan</th><th>Harga</th><th style="text-align:right">Total</th><th>Pembulatan</th><th></th></tr></thead><tbody>
+    ${n.items.map((it,ii)=>`<tr>
+      <td><input type="text" id="it-${ni}-${ii}-nama" data-it="${ni}-${ii}" data-f="nama" value="${esc(it.nama)}" aria-label="Nama item"></td>
+      <td><input class="q" type="text" inputmode="numeric" id="it-${ni}-${ii}-qty" data-it="${ni}-${ii}" data-f="qty" value="${esc(it.qty)}" aria-label="Jumlah"></td>
+      <td><input class="s" type="text" id="it-${ni}-${ii}-sat" data-it="${ni}-${ii}" data-f="satuan" value="${esc(it.satuan)}" aria-label="Satuan"></td>
+      <td><input class="h" type="text" inputmode="numeric" id="it-${ni}-${ii}-harga" data-it="${ni}-${ii}" data-f="harga" value="${it.harga?fmt(it.harga):""}" aria-label="Harga satuan"></td>
+      <td class="n" data-tot="${ni}-${ii}"></td>
+      <td data-chip="${ni}-${ii}"></td>
+      <td><button class="x" data-delit="${ni}-${ii}" type="button" aria-label="Hapus item">×</button></td></tr>`).join("")}
+    </tbody></table></div>
+    <button class="addline" data-addit="${ni}" type="button">+ Tambah item</button></div>`;
+}
+function updateHitung(){
+  const x = D(); if(!x.dana) return;
+  const h = hitung(x);
+  h.flat.forEach(f => {
+    const m = h.r.map[f.key];
+    const tot = document.querySelector(`[data-tot="${f.key}"]`), chip = document.querySelector(`[data-chip="${f.key}"]`);
+    if(!tot) return;
+    if(m && m.status==="rnd"){ tot.innerHTML = `<span class="strike">${fmt(f.total)}</span>${fmt(m.baru)}`;
+      chip.innerHTML = `<button class="chip rnd" data-batal="${f.key}" type="button" title="Klik untuk membatalkan pembulatan item ini">dibulatkan ${m.baru>f.total?"+":"−"}Rp${Math.abs(m.baru-f.total)}</button>`; }
+    else { tot.textContent = fmt(f.total);
+      chip.innerHTML = !m ? `<span class="chip none">tidak perlu</span>` : m.status==="off" ? `<button class="chip off" data-batal="${f.key}" type="button" title="Klik untuk mengizinkan pembulatan lagi">tidak dibulatkan</button>` : `<span class="chip pair">dibiarkan</span>`; }
+  });
+  const nr = Object.values(h.r.map).filter(m=>m.status==="rnd").length;
+  const sa = h.r.sisaAwal;
+  $("#sum").innerHTML = `<div><span>Dana masuk</span><b>${rp(h.dana)}</b></div><div><span>Total sesuai nota</span><b>${rp(h.asli)}</b></div><div><span>1. Sisa dana sebelum pembulatan</span><b>${sa<0?"−":""}${rp(Math.abs(sa))}</b></div><div><span>2. Total setelah pembulatan</span><b>${rp(h.akhir)}</b></div><div class="${h.sisa<0?"bad":"good"}"><span>${h.sisa<0?"3. Kekurangan dana":"3. Sisa dana (bisa dikembalikan)"}</span><b>${rp(Math.abs(h.sisa))}</b></div>`;
+  $("#sum-note").textContent = !h.r.perlu
+    ? `Sisa dana ${rp(Math.abs(sa))} sudah bulat ratusan, jadi tidak ada item yang dibulatkan. Angka semua nota dipakai apa adanya.`
+    : !h.r.ok
+    ? `Sisa dana ${rp(Math.abs(sa))} tidak bulat ratusan, tetapi tidak ada item nota yang bisa dibulatkan untuk memperbaikinya (mungkin karena pembulatan item dibatalkan, atau pecahan berasal dari nominal dana masuk).`
+    : `Sisa dana ${rp(Math.abs(sa))} tidak bulat ratusan, jadi dicari item nota yang bisa dibulatkan. ${nr} item dibulatkan ke ratusan terdekat (selisih total Rp${Math.abs(h.r.selisih)}), sehingga sisa dana menjadi ${rp(Math.abs(h.sisa))}. Item lain dibiarkan. Keterangan pembulatan ditulis di Lampiran. Klik label oranye untuk membatalkan.`;
+}
+
+/* ---------- pratinjau dokumen ---------- */
+function paraHtml(t){ return `<div>${esc(t)}</div>`; }
+function renderBab3(){
+  const p = PROKER[S.sel], x = D();
+  const ev = k => x.ev[k] ? x.ev[k].split(/\n+/).map(paraHtml).join("") : `<span class="empty">(kosong)</span>`;
+  const dok = x.dok.length ? `<div class="dok">${x.dok.map(f=>`<figure><figcaption>${esc(f.cap)}</figcaption><img src="${f.src}" alt="${esc(f.cap)}"></figure>`).join("")}</div>` : `<span class="empty">(kosong)</span>`;
+  return `<div class="paper" id="paper">
+    <p class="h3">${esc(p.subbab)}&nbsp;&nbsp;&nbsp;${esc(p.jabatan)}</p>
+    ${p.pj.map(o=>`<div class="ppl"><span>${esc(o.jabatan)}</span><span>:</span><span>${esc(o.nama)}</span></div>`).join("")}
+    <table><tbody>
+      <tr class="hd"><td colspan="2">${esc(p.judul)}</td></tr>
+      ${p.isi.map(([l,v])=>`<tr><td class="lab">${esc(l)}</td><td class="val">${v.map(paraHtml).join("")}</td></tr>`).join("")}
+      <tr class="hd"><td colspan="2">EVALUASI</td></tr>
+      <tr><td class="lab">Kondisi Riil</td><td class="val">${ev("kondisi")}</td></tr>
+      <tr><td class="lab">Kendala</td><td class="val">${ev("kendala")}</td></tr>
+      <tr><td class="lab">Saran</td><td class="val">${ev("saran")}</td></tr>
+      <tr><td class="lab">Dokumentasi</td><td class="val">${dok}</td></tr>
+    </tbody></table></div>`;
+}
+function nomorLampiran(id){
+  const p = PROKER[id];
+  const sama = PROKER.filter(q => q.lem===p.lem && (q.id===id || (S.d[q.id] && S.d[q.id].dana && S.d[q.id].selesai)));
+  return `3.${LEM.indexOf(p.lem)+1}.${sama.findIndex(q=>q.id===id)+1}`;
+}
+function renderLamp(){
+  const p = PROKER[S.sel], x = D();
+  const grp = `<p class="grp">LAPORAN KEUANGAN ${LEM_FULL[p.lem]}</p>`;
+  if(!x.dana) return `<div class="paper land">${grp}<p class="empty" style="text-align:center">Proker ini ditandai tidak memakai dana, jadi tidak ada tabel di Lampiran 3.</p></div>`;
+  const h = hitung(x);
+  const rows = h.flat;
+  const pj = p.pj[0] || {jabatan:"",nama:""};
+  const judulKeg = judulKegiatan(p.judul);
+  let body = "";
+  if(!rows.length){
+    body = `<tr><td class="c">1</td><td>${esc(judulKeg)}</td><td>${sumberHtml(x)}</td><td class="r">${rp(0)}</td><td class="empty">(belum ada item)</td><td></td></tr>`;
+  } else {
+    rows.forEach((f,k) => {
+      const m = h.r.map[f.key];
+      const tot = m && m.status==="rnd" ? m.baru : f.total;
+      const it = f.it;
+      const sat = [it.qty, it.satuan].filter(Boolean).join(" ");
+      let ket = `${esc(it.nama||"(nama item)")}${sat?` (${esc(sat)})`:""}<br>${fmt(num(it.qty))} × ${rp(num(it.harga))} = ${m&&m.status==="rnd"?"<b>":""}${rp(tot)}${m&&m.status==="rnd"?"</b>*":""}<br>(${terbilang(tot)})`;
+      if(m && m.status==="rnd") ket += `<br><span class="rn">*Dibulatkan dari ${rp(m.dari)} (pecahan Rp${m.pecahan} tidak tersedia secara fisik)</span>`;
+      const n = x.nota[f.ni];
+      const firstOfNota = f.ii===0, notaSpan = n.items.length;
+      body += `<tr>${k===0?`<td class="c" rowspan="${rows.length}">1</td><td rowspan="${rows.length}">${esc(judulKeg)}</td><td rowspan="${rows.length}">${sumberHtml(x)}</td><td class="r" rowspan="${rows.length}">${rp(h.akhir)}</td>`:""}
+        <td>${ket}</td>${firstOfNota?`<td rowspan="${notaSpan}">${esc(n.toko||"")}${n.foto?`<img src="${n.foto}" alt="Nota ${esc(n.toko)}">`:""}</td>`:""}</tr>`;
+    });
+  }
+  body += `<tr><td colspan="2"><b>Jumlah</b></td><td class="r"><b>${rp(h.dana)}</b></td><td class="r"><b>${rp(h.akhir)}</b></td><td colspan="2"></td></tr>
+           <tr><td colspan="2"><b>Sisa Dana</b></td><td colspan="4"><b>${rp(h.sisa)}</b></td></tr>`;
+  return `<div class="paper land">${grp}
+    <p class="cap"><b>Lampiran ${nomorLampiran(S.sel)}</b> Laporan Keuangan ${esc(judulKeg)}<br>${esc(p.jabatan)} (${esc(pj.nama)})</p>
+    <table class="keu"><colgroup><col style="width:5%"><col style="width:14%"><col style="width:16%"><col style="width:14%"><col style="width:31%"><col style="width:20%"></colgroup>
+    <thead><tr><th>No.</th><th>Nama Kegiatan</th><th>Sumber Dana</th><th>Pengeluaran</th><th>Keterangan</th><th>Bukti/Nota</th></tr></thead>
+    <tbody>${body}</tbody></table></div>`;
+}
+const SINGKATAN = new Set(["IMF","HIMAFI","HMGF","IPTEK","PHOTON","MAPHYESTA","PARALAKS","PHYSICSPRESS","HIMPACT","KWU","PSDM","MEDINFO","FMIPA","UNMUL","G-CORNER"]);
+const KECIL = new Set(["DAN","DI","KE","DARI","AND","OF","THE"]);
+function judulKegiatan(t){
+  return t.split(/\s+/).map((w,i) => {
+    const bare = w.replace(/[^A-Z\-]/g,"");
+    if(SINGKATAN.has(bare)) return w;
+    if(i>0 && KECIL.has(bare)) return w.toLowerCase();
+    return w.charAt(0) + w.slice(1).toLowerCase();
+  }).join(" ");
+}
+function sumberHtml(x){ return x.sumber.filter(s=>s.nama||s.nominal).map(s=>`${esc(s.nama)}<br>${rp(num(s.nominal))}`).join("<br>") || "-"; }
+function renderPreview(){
+  $("#pt-bab3").setAttribute("aria-selected", S.pt==="bab3");
+  $("#pt-lamp").setAttribute("aria-selected", S.pt==="lamp");
+  $("#desk").innerHTML = S.pt==="bab3" ? renderBab3() : renderLamp();
+  const x = D();
+  $("#pv-foot").innerHTML = x.selesai && !x.ubah
+    ? `<span class="pill ok">Tertulis ${esc(x.selesai)}</span><span>Bagian ini sudah sama dengan isi LPJ (simulasi).</span>`
+    : x.selesai ? `<span class="pill draf">Ada perubahan</span><span>Tekan Selesai lagi untuk memperbarui LPJ.</span>`
+    : `<span class="pill">Belum ditulis</span><span>Pratinjau ikut berubah saat Anda mengetik.</span>`;
+}
+
+/* ---------- render semua ---------- */
+function renderTab(){
+  $("#tab-ev").setAttribute("aria-selected", S.tab==="ev");
+  $("#tab-keu").setAttribute("aria-selected", S.tab==="keu");
+  $("#pane-ev").hidden = S.tab!=="ev"; $("#pane-keu").hidden = S.tab!=="keu";
+}
+function renderAll(){ renderPilih(); renderEv(); renderKeu(); renderTab(); renderPreview(); }
+function changed(){ const x = D(); if(x.selesai) x.ubah = true; simpanDraf(); renderPreview(); renderPilihStatus(); }
+function renderPilihStatus(){ renderPilih(); }
+
+/* ---------- gambar: perkecil sebelum disimpan ---------- */
+function bacaGambar(file){
+  return new Promise((ok, fail) => {
+    const fr = new FileReader();
+    fr.onload = () => { const img = new Image(); img.onload = () => {
+        const s = Math.min(1, 1200 / Math.max(img.width, img.height));
+        const c = document.createElement("canvas"); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", .82)); };
+      img.onerror = fail; img.src = fr.result; };
+    fr.onerror = fail; fr.readAsDataURL(file);
+  });
+}
+async function tambahDok(files){
+  const x = D();
+  for(const f of files){ if(!f.type.startsWith("image/")) continue; try { x.dok.push({src: await bacaGambar(f), cap: f.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ")}); } catch(e) {} }
+  renderEv(); changed();
+}
+let notaTarget = null;
+
+/* ---------- event ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,[data-lem],.drop"); if(!t) return;
+  const x = D();
+  if(t.dataset.lem){ S.lem = t.dataset.lem; S.jab = null; renderAll(); simpanDraf(); }
+  else if(t.dataset.id){ S.sel = +t.dataset.id; D(); renderAll(); simpanDraf(); }
+  else if(t.id==="tab-ev"||t.id==="tab-keu"){ S.tab = t.id==="tab-ev"?"ev":"keu"; S.pt = S.tab==="ev"?"bab3":"lamp"; renderTab(); renderPreview(); }
+  else if(t.id==="pt-bab3"||t.id==="pt-lamp"){ S.pt = t.id==="pt-bab3"?"bab3":"lamp"; renderPreview(); }
+  else if(t.id==="drop-dok"){ $("#file-dok").click(); }
+  else if(t.dataset.deldok){ x.dok.splice(+t.dataset.deldok,1); renderEv(); changed(); }
+  else if(t.id==="btn-clear"){ S.d[S.sel] = blank(PROKER[S.sel]); renderAll(); simpanDraf(); }
+  else if(t.id==="add-src"){ x.sumber.push({nama:"",nominal:0}); renderKeu(); changed(); }
+  else if(t.dataset.delsrc){ x.sumber.splice(+t.dataset.delsrc,1); renderKeu(); changed(); }
+  else if(t.id==="add-nota"){ x.nota.push({toko:"",foto:null,items:[{nama:"",qty:1,satuan:"",harga:0}]}); renderKeu(); changed(); }
+  else if(t.dataset.delnota){ x.nota.splice(+t.dataset.delnota,1); renderKeu(); changed(); }
+  else if(t.dataset.addit){ x.nota[+t.dataset.addit].items.push({nama:"",qty:1,satuan:"",harga:0}); renderKeu(); changed(); }
+  else if(t.dataset.delit){ const [a,b] = t.dataset.delit.split("-").map(Number); x.nota[a].items.splice(b,1); renderKeu(); changed(); }
+  else if(t.dataset.upnota){ notaTarget = +t.dataset.upnota; $("#file-nota").click(); }
+  else if(t.dataset.batal){ const [a,b] = t.dataset.batal.split("-").map(Number); const it = x.nota[a].items[b]; it.batal = !it.batal; updateHitung(); changed(); }
+  else if(t.id==="btn-done"){ selesai(); }
+});
+document.addEventListener("keydown", e => { if(e.target.id==="drop-dok" && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); $("#file-dok").click(); } });
+document.addEventListener("change", e => {
+  const t = e.target;
+  if(t.id==="sel-jab"){ S.jab = t.value; S.sel = -1; renderAll(); simpanDraf(); }
+  else if(t.id==="keu-dana"){ D().dana = t.checked; renderKeu(); changed(); }
+  else if(t.id==="file-dok"){ tambahDok([...t.files]); t.value=""; }
+  else if(t.id==="file-nota" && t.files[0] && notaTarget!==null){ const ni = notaTarget; bacaGambar(t.files[0]).then(src => { D().nota[ni].foto = src; renderKeu(); changed(); }).catch(()=>{}); t.value=""; }
+});
+document.addEventListener("input", e => {
+  const t = e.target, x = D();
+  if(t.dataset.ev){ x.ev[t.dataset.ev] = t.value; changed(); }
+  else if(t.dataset.cap){ x.dok[+t.dataset.cap].cap = t.value; changed(); }
+  else if(t.dataset.src){ const s = x.sumber[+t.dataset.src]; if(t.dataset.f==="nominal"){ s.nominal = num(t.value); } else s.nama = t.value; updateHitung(); changed(); }
+  else if(t.dataset.toko){ x.nota[+t.dataset.toko].toko = t.value; changed(); }
+  else if(t.dataset.it){ const [a,b] = t.dataset.it.split("-").map(Number); const it = x.nota[a].items[b];
+    it[t.dataset.f] = (t.dataset.f==="qty"||t.dataset.f==="harga") ? num(t.value) : t.value; updateHitung(); changed(); }
+});
+document.addEventListener("blur", e => {  // format ribuan setelah selesai mengetik
+  const t = e.target;
+  if((t.dataset.f==="harga"||t.dataset.f==="nominal") && t.value){ t.value = fmt(num(t.value)); }
+}, true);
+const dz = () => $("#drop-dok");
+document.addEventListener("dragover", e => { if(e.target.closest && e.target.closest("#drop-dok")){ e.preventDefault(); dz().classList.add("over"); } });
+document.addEventListener("dragleave", e => { if(e.target.closest && e.target.closest("#drop-dok")) dz().classList.remove("over"); });
+document.addEventListener("drop", e => { if(e.target.closest && e.target.closest("#drop-dok")){ e.preventDefault(); dz().classList.remove("over"); tambahDok([...e.dataTransfer.files]); } });
+
+function selesai(){
+  const x = D(), p = PROKER[S.sel];
+  const kosong = [];
+  if(!x.ev.kondisi.trim()) kosong.push("Kondisi Riil");
+  if(x.dana && x.nota.some(n => !n.foto)) kosong.push("foto nota");
+  if(x.dana && x.nota.some(n => !n.toko.trim())) kosong.push("nama toko");
+  if(kosong.length){ toast("Lengkapi dulu: " + kosong.join(", ") + "."); return; }
+  const now = new Date();
+  x.selesai = now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}) + ", " + now.toLocaleDateString("id-ID",{day:"numeric",month:"short"});
+  x.ubah = false;
+  simpanDraf(); renderPilih(); renderPreview();
+  const lamp = x.dana ? ` dan Lampiran ${nomorLampiran(S.sel)}` : "";
+  toast(`Tabel ${p.judul} di ${p.subbab}${lamp} diperbarui (simulasi).`);
+  const paper = $("#paper") || document.querySelector(".paper"); if(paper){ paper.classList.add("changed"); setTimeout(()=>paper.classList.remove("changed"), 1400); }
+}
+let tt;
+function toast(m){ const el = $("#toast"); el.textContent = m; el.hidden = false; clearTimeout(tt); tt = setTimeout(()=>el.hidden = true, 3800); }
+
+S.lem = PROKER[S.sel] ? PROKER[S.sel].lem : "IMF";
+S.jab = PROKER[S.sel] ? PROKER[S.sel].subbab+"|"+PROKER[S.sel].jabatan : null;
+renderAll();
+</script>
+</body></html>
