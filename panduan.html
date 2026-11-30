@@ -103,7 +103,8 @@ kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:
 <section id="keuangan"><h2><span>3</span>Keuangan dan pembulatan</h2>
   <p>Di tab Keuangan, centang bahwa proker memakai dana, isi <b>sumber dana</b> beserta nominalnya, lalu tambahkan <b>nota</b>. Setiap nota berisi nama toko, foto nota, dan daftar item (nama, jumlah, satuan, harga satuan). Total dihitung otomatis.</p>
   <h3>Aturan pembulatan</h3>
-  <p>Uang terkecil yang ada secara fisik adalah Rp100. Form <b>tidak langsung membulatkan</b>. Pertama dihitung dulu sisa dana (dana masuk dikurangi total nota). Kalau sisa dana itu sudah bulat ratusan, tidak ada yang dibulatkan. Kalau belum, form mencari sesedikit mungkin item nota yang perlu dibulatkan (pembulatan matematis) supaya sisa dana menjadi bulat.</p>
+  <p><b>Pembulatan adalah pilihan, tidak otomatis.</b> Di bawah daftar nota ada centang <span class="btn">Bulatkan item nota supaya sisa dana bulat ratusan</span>. Kalau tidak dicentang, semua angka nota ditulis apa adanya. Isian lama yang sudah tersimpan sebelum pilihan ini ada tetap dibulatkan seperti sebelumnya; hilangkan centangnya lalu tekan Selesai kalau tidak ingin dibulatkan.</p>
+  <p>Kalau dicentang: uang terkecil yang ada secara fisik adalah Rp100. Pertama dihitung dulu sisa dana (dana masuk dikurangi total nota). Kalau sisa dana itu sudah bulat ratusan, tidak ada yang dibulatkan. Kalau belum, form mencari sesedikit mungkin item nota yang perlu dibulatkan (pembulatan matematis) supaya sisa dana menjadi bulat.</p>
   <p>Setiap item yang dibulatkan diberi keterangan sendiri di Lampiran, misalnya <i>*Dibulatkan dari Rp12.550,00 (pecahan Rp50 tidak tersedia secara fisik)</i>. Item yang tidak perlu dibulatkan diberi tanda "dibiarkan". Angka nota asli tidak pernah diubah tanpa keterangan.</p>
   <p>Hasilnya ditulis ke <b>Lampiran 3</b> (Laporan Keuangan Kegiatan) dengan nomor lampiran yang urut otomatis per lembaga.</p>
 </section>
