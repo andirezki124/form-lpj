@@ -74,7 +74,8 @@ kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:
 
 <section id="proker"><h2><span>2</span>Mengisi laporan proker</h2>
   <ol>
-    <li>Buka form, lalu pilih <b>lembaga</b> (IMF, HIMAFI, atau HMGF) dan <b>jabatan</b> kamu.</li>
+    <li>Buka form, pilih <b>lembaga</b> (IMF, HIMAFI, atau HMGF), lalu masukkan <b>sandi lembaga</b> yang dibagikan pengurus. Setelah masuk, form hanya menampilkan proker dan lampiran lembaga itu. Sesi tersimpan di browser sampai 12 jam; tekan <span class="btn">Keluar</span> kalau memakai komputer bersama.</li>
+    <li>Pilih <b>jabatan</b> kamu.</li>
     <li>Klik proker yang mau diisi. Tanda di bawah nama proker menunjukkan statusnya: <i>Belum diisi</i>, <i>Draf belum ditulis</i>, <i>Ada perubahan</i>, atau <i>Tertulis</i> beserta jamnya.</li>
     <li>Di tab <b>Evaluasi</b>, isi Kondisi Riil, Kendala, dan Saran. Kondisi Riil wajib diisi; ceritakan waktu dan tempat pelaksanaan, rangkaian kegiatan, jumlah peserta, serta dana yang masuk dan terpakai.</li>
     <li>Unggah <b>foto dokumentasi</b> (boleh beberapa sekaligus) dan beri keterangan singkat di bawah tiap foto.</li>
@@ -82,6 +83,7 @@ kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:
     <li>Periksa pratinjau di sebelah kanan, lalu tekan <span class="btn">Selesai</span>. Tunggu sampai muncul pesan "Tersimpan". Kalau fotonya banyak, prosesnya bisa sampai satu menit.</li>
   </ol>
   <p>Isian yang sudah pernah ditulis akan muncul lagi saat proker itu dibuka, jadi bisa diperbaiki kapan saja lalu tekan Selesai lagi. Untuk mengosongkan isian sebuah proker, tekan <span class="btn">Hapus isian</span> dua kali (klik pertama hanya meminta konfirmasi).</p>
+  <p>Kalau muncul kotak masuk lagi dengan pesan "Sesi habis", masukkan sandi lagi. Isian yang sedang diketik tidak hilang; tekan Selesai lagi setelah masuk.</p>
   <div class="note"><b>Isian belum tersimpan sebelum Selesai ditekan.</b> Kalau halaman ditutup sebelum itu, isian yang baru diketik akan hilang.</div>
 </section>
 
@@ -124,9 +126,10 @@ kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:
 </section>
 
 <section id="web"><h2><span>6</span>Melihat LPJ di web</h2>
-  <p>Buka web LPJ Mubes, pilih <b>lembaga</b>, lalu <b>jabatan</b>. Di bawahnya ada daftar <b>Proker</b> (dan <b>Lampiran</b> untuk sekretaris/bendahara). Titik hijau berarti sudah diisi.</p>
+  <p>Buka web LPJ Mubes, lalu tekan tombol <b>☰</b> di kiri atas untuk membuka menu. Pilih <b>lembaga</b>, lalu klik <b>jabatan</b>: daftar <b>Proker</b> (dan <b>Lampiran</b> untuk sekretaris/bendahara) terbuka di bawah jabatan itu. Klik proker untuk membukanya; menu tertutup sendiri. Titik hijau berarti sudah diisi, angka di samping jabatan adalah jumlah proker dan lampirannya.</p>
+  <p>Posisi yang sedang dibuka tampil di bawah judul web, misalnya <i>IMF › Bendahara Umum IMF › 1. KAS WAJIB IMF</i>. Klik nama proker di situ untuk membuka menu lagi.</p>
   <p>Untuk proker, panel kiri (<b>LPJ</b>) berisi tabel proker dan evaluasinya, panel kanan (<b>SPJ</b>) berisi laporan keuangan dan foto nota. Di HP, pindah panel dengan tombol LPJ / Lampiran. Untuk lampiran sekretaris/bendahara, tabelnya tampil selebar layar.</p>
-  <p>Data diambil langsung dari Google Doc setiap halaman dibuka. Tekan <span class="btn">Perbarui</span> di pojok kanan atas untuk melihat isian terbaru tanpa memuat ulang halaman.</p>
+  <p>Data diambil langsung dari Google Doc setiap halaman dibuka. Titik hijau di pojok kanan atas berarti data sudah termuat (arahkan kursor ke situ untuk melihat jam pemuatan). Tekan <span class="btn">Perbarui</span> untuk melihat isian terbaru tanpa memuat ulang halaman.</p>
 </section>
 
 <section id="revisi"><h2><span>7</span>Memberi revisi</h2>
@@ -141,7 +144,7 @@ kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:
 </section>
 
 <section id="kelola"><h2><span>8</span>Kelola web (admin)</h2>
-  <p>Di pojok kanan atas form ada tombol <span class="btn">Kelola web</span>. Menu ini dikunci <b>PIN admin</b> dan dipakai untuk mengelola web tanpa menyentuh isi Google Doc. Tekan tombol yang sama (<i>Kembali ke form</i>) untuk kembali mengisi.</p>
+  <p>Kelola web ada di <b>web LPJ Mubes</b>: buka menu <b>☰</b>, lalu tekan <span class="btn">Kelola web</span> di bagian paling bawah menu. Menu ini dikunci <b>PIN admin</b> dan dipakai untuk mengelola web tanpa menyentuh isi Google Doc. Sesi admin berlaku sampai tab browser ditutup; tekan <span class="btn">Keluar admin</span> kalau memakai perangkat orang lain.</p>
   <h3>Tab Revisi</h3>
   <p>Semua revisi dari semua proker dan lampiran dalam satu daftar, terbaru di atas. Bisa disaring per lembaga, status, perevisi, atau dicari dengan kata kunci. Setiap revisi bisa ditandai selesai, dibuka lagi, atau <b>dihapus</b> (klik dua kali). Hapus hanya untuk revisi yang salah tulis, iseng, atau tidak relevan.</p>
   <h3>Tab Tampilan web</h3>
@@ -151,14 +154,16 @@ kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:
     <li><b>Isi yang ditampilkan</b>: hilangkan centang untuk menyembunyikan proker atau lampiran tertentu dari web (misalnya yang belum final). Isinya di Google Doc tidak berubah.</li>
     <li><b>Nama pengurus</b>: ubah nama yang tampil di web. Kosongkan untuk memakai nama bawaan.</li>
   </ul>
-  <p>Tekan <span class="btn">Simpan tampilan web</span>. Perubahan terlihat saat web dimuat ulang.</p>
+  <p>Tekan <span class="btn">Simpan tampilan web</span>. Web langsung memuat ulang data dengan setelan baru.</p>
   <h3>Tab Keamanan</h3>
-  <p>Ganti PIN admin (6–12 angka). Bagikan PIN hanya ke pengurus yang ikut mengelola. Kalau PIN salah dimasukkan berkali-kali, menu terkunci sementara selama 10 menit.</p>
+  <p><b>PIN admin</b>: ganti PIN (6–12 angka). Bagikan PIN hanya ke pengurus yang ikut mengelola. Kalau PIN salah dimasukkan berkali-kali, menu terkunci sementara selama 10 menit.</p>
+  <p><b>Sandi form isian per lembaga</b>: pilih lembaga, ketik sandi baru (6–40 karakter), lalu tekan <span class="btn">Ganti sandi</span>. Pengurus lembaga itu harus masuk lagi ke form dengan sandi baru, jadi bagikan sandinya ke mereka.</p>
 </section>
 
 <section id="penting"><h2><span>9</span>Hal penting</h2>
   <ul>
     <li><b>Jangan mengedit tabel proker (bagian evaluasi), Lampiran 1, 2, dan 3 langsung di Google Doc.</b> Bagian itu ditulis ulang setiap Selesai ditekan, jadi editan langsung akan tertimpa. Semua perubahan lewat form.</li>
+    <li>Sandi lembaga hanya membuka proker dan lampiran lembaga itu. Jangan bagikan sandi lembaga lain atau PIN admin ke grup umum.</li>
     <li>Kalau dua orang menekan Selesai bersamaan, keduanya diproses bergiliran; tidak saling menimpa.</li>
     <li>Foto dokumentasi, nota, dan bukti yang tampil di web bisa dilihat siapa pun yang punya link web.</li>
     <li>Google Doc sebaiknya dibagikan sebagai <b>Pelihat</b>, bukan Editor, supaya tidak ada yang mengedit langsung.</li>
