@@ -3,14 +3,12 @@
 <title>Panduan Form LPJ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <style>
-:root{--navy:#172C50;--navy-2:#1F3A68;--orange:#D9772C;--amber:#E9A93A;--teal:#2BB3B1;
-  --bg:#F4F6F9;--surface:#fff;--ink:#1B2638;--muted:#5E6B7E;--line:#D5DDE8;--soft:#EEF2F7;--warn:#FFF4E5;--warn-line:#F2C98A;--warn-ink:#5A3A0A}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1828;--surface:#16223A;--ink:#E6ECF5;--muted:#9AA9BE;--line:#2A3A57;--soft:#1C2A44;--warn:#3A2A12;--warn-line:#6B4E1E;--warn-ink:#F3D9AE;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F1828;--surface:#16223A;--ink:#E6ECF5;--muted:#9AA9BE;--line:#2A3A57;--soft:#1C2A44;--warn:#3A2A12;--warn-line:#6B4E1E;--warn-ink:#F3D9AE;color-scheme:dark}
+:root{--navy:#1D4ED8;--navy-2:#2563EB;--orange:#F97316;--amber:#FDBA3B;--teal:#0EA5A4;color-scheme:light;
+  --bg:#F6F9FF;--surface:#fff;--ink:#1B2638;--muted:#5E6B7E;--line:#D5DDE8;--soft:#EEF2F7;--warn:#FFF4E5;--warn-line:#F2C98A;--warn-ink:#5A3A0A}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
 a{color:var(--orange)}
-.band{background:var(--navy);color:#fff}
+.band{background:linear-gradient(115deg,#1D4ED8,#2563EB 55%,#0EA5A4);color:#fff}
 .band .in{max-width:1080px;margin:0 auto;padding:28px 16px 24px}
 .band small{color:var(--amber);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 .band h1{margin:4px 0 6px;font-size:clamp(24px,4vw,34px);line-height:1.2}
@@ -140,6 +138,8 @@ kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:
     <li>Bagian yang direvisi diberi garis dan latar berwarna, dan catatannya tampil tepat di bawahnya. Angka merah di daftar proker menunjukkan jumlah revisi yang belum selesai.</li>
     <li>Setelah diperbaiki lewat form, tekan <span class="btn">Tandai selesai</span> pada catatan itu. Catatan menjadi tercoret. Tekan <span class="btn">Buka lagi</span> kalau ternyata belum beres.</li>
   </ol>
+  <p><b>Menghapus revisi sendiri:</b> penulis revisi melihat tombol <span class="btn">Hapus</span> pada catatannya (klik dua kali). Tombol ini hanya muncul di HP/laptop dan browser yang dipakai saat mengirim revisi, karena kunci hapusnya tersimpan di browser itu. Orang lain tidak bisa menghapusnya walaupun menulis nama yang sama. Kalau sudah ganti perangkat atau data browser terhapus, minta admin menghapus lewat Kelola web.</p>
+  <p>Dokumen di web bisa diperbesar atau diperkecil dengan tombol <span class="btn">−</span> <span class="btn">+</span> di atas tiap panel (klik angka persennya untuk kembali ke 100%), atau dengan Ctrl + scroll / cubit di touchpad. Di HP, cubit layar seperti biasa.</p>
   <p>Kalau ada tulisan "Revisi sedang ditutup", berarti admin sedang menutup revisi; catatan lama tetap bisa dibaca.</p>
 </section>
 
